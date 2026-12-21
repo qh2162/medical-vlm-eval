@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-360",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 77,
+      "slice_tumor_pixels": 1548,
+      "axial_diameter_mm": 52.81569251167953,
+      "centroid_col_frac": 0.38402121689276486,
+      "image_side": "left_half",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 87
+    },
+    {
+      "slice_index": 82,
+      "slice_tumor_pixels": 2472,
+      "axial_diameter_mm": 94.3432159459255,
+      "centroid_col_frac": 0.3719115025788835,
+      "image_side": "left_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 87
+    },
+    {
+      "slice_index": 87,
+      "slice_tumor_pixels": 3705,
+      "axial_diameter_mm": 105.38281365835124,
+      "centroid_col_frac": 0.35841557017543857,
+      "image_side": "left_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 87
+    },
+    {
+      "slice_index": 92,
+      "slice_tumor_pixels": 141,
+      "axial_diameter_mm": 14.90657961179077,
+      "centroid_col_frac": 0.3720495345744681,
+      "image_side": "left_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 87
+    },
+    {
+      "slice_index": 97,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 87
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right lung mass",
+    "max_axial_diameter_cm": 4.2,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.95,
+    "rationale": "The CT slices show a moderately large, spiculated mass in the right lung with heterogeneous soft-tissue attenuation spanning multiple axial levels."
+  }
+}

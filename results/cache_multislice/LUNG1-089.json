@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-089",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 60,
+      "slice_tumor_pixels": 405,
+      "axial_diameter_mm": 61.20107675523366,
+      "centroid_col_frac": 0.47368344907407406,
+      "image_side": "center",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 70
+    },
+    {
+      "slice_index": 65,
+      "slice_tumor_pixels": 236,
+      "axial_diameter_mm": 40.282741962284554,
+      "centroid_col_frac": 0.4741045418432203,
+      "image_side": "center",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 70
+    },
+    {
+      "slice_index": 70,
+      "slice_tumor_pixels": 679,
+      "axial_diameter_mm": 51.67027784906909,
+      "centroid_col_frac": 0.485867889359352,
+      "image_side": "center",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 70
+    },
+    {
+      "slice_index": 75,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 70
+    },
+    {
+      "slice_index": 80,
+      "slice_tumor_pixels": 56,
+      "axial_diameter_mm": 9.2169995660193,
+      "centroid_col_frac": 0.5714285714285714,
+      "image_side": "center",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 70
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "center",
+    "location_description": "mediastinal and paratracheal region",
+    "max_axial_diameter_cm": 3.1,
+    "estimated_volume_cm3": 18.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is centrally located in the mediastinal/paratracheal region with moderate volume across multiple slices."
+  }
+}

@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from vlm_eval.analyze import harrell_c
 from vlm_eval.faithfulness import audit_numbers
-from vlm_eval.render import axial_feret_mm
+from vlm_eval.render import axial_feret_mm, multislice_indices
 import numpy as np
 
 
@@ -30,8 +30,22 @@ def test_audit():
     assert a["unsupported"] == [9.0]
 
 
+def test_multislice_indices():
+    m = np.zeros((4, 4, 41), bool)
+    m[1:3, 1:3, 20] = True  # largest area at z=20
+    m[1, 1, 15] = m[1, 1, 25] = True
+    center, zs = multislice_indices(m, dz=3.0)
+    assert center == 20
+    assert zs == [10, 15, 20, 25, 30]
+    # Clamping at the volume edge.
+    m2 = np.zeros((4, 4, 10), bool)
+    m2[1:3, 1:3, 2] = True
+    assert multislice_indices(m2, dz=3.0)[1][0] == 0
+
+
 if __name__ == "__main__":
     test_harrell_c_perfect_and_reversed()
     test_feret()
     test_audit()
+    test_multislice_indices()
     print("smoke ok")

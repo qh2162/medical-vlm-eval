@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-232",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 83,
+      "slice_tumor_pixels": 313,
+      "axial_diameter_mm": 35.90776623212937,
+      "centroid_col_frac": 0.5839219748402555,
+      "image_side": "right_half",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 93
+    },
+    {
+      "slice_index": 88,
+      "slice_tumor_pixels": 538,
+      "axial_diameter_mm": 53.79077872625161,
+      "centroid_col_frac": 0.5706356006040892,
+      "image_side": "center",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 93
+    },
+    {
+      "slice_index": 93,
+      "slice_tumor_pixels": 1317,
+      "axial_diameter_mm": 56.44666412741572,
+      "centroid_col_frac": 0.5554645975702354,
+      "image_side": "center",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 93
+    },
+    {
+      "slice_index": 98,
+      "slice_tumor_pixels": 1275,
+      "axial_diameter_mm": 62.140383866925916,
+      "centroid_col_frac": 0.566781556372549,
+      "image_side": "center",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 93
+    },
+    {
+      "slice_index": 103,
+      "slice_tumor_pixels": 1065,
+      "axial_diameter_mm": 55.19090293337809,
+      "centroid_col_frac": 0.5694267165492958,
+      "image_side": "center",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 93
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left upper lobe lung mass",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 48.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.95,
+    "rationale": "The images demonstrate a moderately sized, spiculated mass in the left upper lobe with contiguous extent across multiple slices. The tumor margins are irregular and show moderate heterogeneity without obvious central necrosis."
+  }
+}

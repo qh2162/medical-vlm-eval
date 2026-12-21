@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-050",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 33,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 43
+    },
+    {
+      "slice_index": 38,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 43
+    },
+    {
+      "slice_index": 43,
+      "slice_tumor_pixels": 621,
+      "axial_diameter_mm": 44.82503257109801,
+      "centroid_col_frac": 0.6661571557971014,
+      "image_side": "right_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 43
+    },
+    {
+      "slice_index": 48,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 43
+    },
+    {
+      "slice_index": 53,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 43
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left posterior chest wall",
+    "max_axial_diameter_cm": 2.5,
+    "estimated_volume_cm3": 5.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 45,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is small, localized to the left posterior chest wall, and only visible on slice 3 with a well-circumscribed soft-tissue mass appearance."
+  }
+}

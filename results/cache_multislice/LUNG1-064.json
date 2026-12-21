@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-064",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 43,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 53
+    },
+    {
+      "slice_index": 48,
+      "slice_tumor_pixels": 531,
+      "axial_diameter_mm": 62.42104915811651,
+      "centroid_col_frac": 0.370247763653484,
+      "image_side": "left_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 53
+    },
+    {
+      "slice_index": 53,
+      "slice_tumor_pixels": 959,
+      "axial_diameter_mm": 41.965533536463006,
+      "centroid_col_frac": 0.3346198025286757,
+      "image_side": "left_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 53
+    },
+    {
+      "slice_index": 58,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 53
+    },
+    {
+      "slice_index": 63,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 53
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right lung mass",
+    "max_axial_diameter_cm": 3.5,
+    "estimated_volume_cm3": 15.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 45.0,
+    "confidence_0to1": 0.95,
+    "rationale": "A moderately-sized soft tissue mass is visible in the right lung with clear margins across slices 2 and 3."
+  }
+}

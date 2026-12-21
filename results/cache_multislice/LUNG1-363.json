@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-363",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 46,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 56
+    },
+    {
+      "slice_index": 51,
+      "slice_tumor_pixels": 187,
+      "axial_diameter_mm": 21.683206358568864,
+      "centroid_col_frac": 0.5473032252673797,
+      "image_side": "center",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 56
+    },
+    {
+      "slice_index": 56,
+      "slice_tumor_pixels": 895,
+      "axial_diameter_mm": 48.80858984218672,
+      "centroid_col_frac": 0.5617100209497207,
+      "image_side": "center",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 56
+    },
+    {
+      "slice_index": 61,
+      "slice_tumor_pixels": 91,
+      "axial_diameter_mm": 90.7940570247614,
+      "centroid_col_frac": 0.5198746565934066,
+      "image_side": "center",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 56
+    },
+    {
+      "slice_index": 66,
+      "slice_tumor_pixels": 159,
+      "axial_diameter_mm": 29.956761035503842,
+      "centroid_col_frac": 0.5324538128930818,
+      "image_side": "center",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 56
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left lower lobe and mediastinal lymph nodes",
+    "max_axial_diameter_cm": 3.2,
+    "estimated_volume_cm3": 12.5,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.9,
+    "rationale": "The primary tumor is visible in the left posterior chest with associated lymph node involvement shown on superior slices, suggesting regional spread."
+  }
+}

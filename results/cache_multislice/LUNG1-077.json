@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-077",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 51,
+      "slice_tumor_pixels": 54,
+      "axial_diameter_mm": 7.8732985823228026,
+      "centroid_col_frac": 0.6377314814814815,
+      "image_side": "right_half",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 61
+    },
+    {
+      "slice_index": 56,
+      "slice_tumor_pixels": 1522,
+      "axial_diameter_mm": 58.43892304834836,
+      "centroid_col_frac": 0.6244558968462549,
+      "image_side": "right_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 61
+    },
+    {
+      "slice_index": 61,
+      "slice_tumor_pixels": 1874,
+      "axial_diameter_mm": 69.5282324661233,
+      "centroid_col_frac": 0.6264893359791889,
+      "image_side": "right_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 61
+    },
+    {
+      "slice_index": 66,
+      "slice_tumor_pixels": 570,
+      "axial_diameter_mm": 38.28573395295441,
+      "centroid_col_frac": 0.6169476425438597,
+      "image_side": "right_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 61
+    },
+    {
+      "slice_index": 71,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 61
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left upper lobe lung mass abutting the pleura/chest wall",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 25.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 55,
+    "confidence_0to1": 0.95,
+    "rationale": "The CT images demonstrate a moderate-sized left upper lobe lung mass near the anterior chest wall, present across four of the five slices. The tumor appears relatively solid with smooth to moderately irregular borders and no obvious central necrosis."
+  }
+}

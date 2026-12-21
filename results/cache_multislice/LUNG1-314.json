@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-314",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 37,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 47
+    },
+    {
+      "slice_index": 42,
+      "slice_tumor_pixels": 1823,
+      "axial_diameter_mm": 63.72397695732598,
+      "centroid_col_frac": 0.6629954059243006,
+      "image_side": "right_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 47
+    },
+    {
+      "slice_index": 47,
+      "slice_tumor_pixels": 2236,
+      "axial_diameter_mm": 66.38470468498961,
+      "centroid_col_frac": 0.6601606174530411,
+      "image_side": "right_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 47
+    },
+    {
+      "slice_index": 52,
+      "slice_tumor_pixels": 1869,
+      "axial_diameter_mm": 57.65028180916188,
+      "centroid_col_frac": 0.6408057868512573,
+      "image_side": "right_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 47
+    },
+    {
+      "slice_index": 57,
+      "slice_tumor_pixels": 479,
+      "axial_diameter_mm": 27.793455997573645,
+      "centroid_col_frac": 0.6194668254175365,
+      "image_side": "right_half",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 47
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left lower lobe / perihilar region",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is visible in slices 2 through 5 in the left hemithorax with central hypodensity suggesting necrosis. It measures approximately 4.5 cm in max axial diameter on the center slice."
+  }
+}

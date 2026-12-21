@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-141",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 81,
+      "slice_tumor_pixels": 1700,
+      "axial_diameter_mm": 60.215195349484354,
+      "centroid_col_frac": 0.3369887408088235,
+      "image_side": "left_half",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 91
+    },
+    {
+      "slice_index": 86,
+      "slice_tumor_pixels": 3221,
+      "axial_diameter_mm": 77.45070335507168,
+      "centroid_col_frac": 0.35617214180378765,
+      "image_side": "left_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 91
+    },
+    {
+      "slice_index": 91,
+      "slice_tumor_pixels": 4493,
+      "axial_diameter_mm": 87.91774755117795,
+      "centroid_col_frac": 0.37872280491876253,
+      "image_side": "left_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 91
+    },
+    {
+      "slice_index": 96,
+      "slice_tumor_pixels": 2772,
+      "axial_diameter_mm": 64.2456414195255,
+      "centroid_col_frac": 0.39359907670454547,
+      "image_side": "left_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 91
+    },
+    {
+      "slice_index": 101,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 91
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right upper lung apex",
+    "max_axial_diameter_cm": 6.8,
+    "estimated_volume_cm3": 135.0,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 78.0,
+    "confidence_0to1": 0.95,
+    "rationale": "Large right apical Pancoast-type tumor with heterogeneous attenuation and irregular margins extending across multiple slices."
+  }
+}

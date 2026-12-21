@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-342",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 56,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 66
+    },
+    {
+      "slice_index": 61,
+      "slice_tumor_pixels": 433,
+      "axial_diameter_mm": 27.13367966689415,
+      "centroid_col_frac": 0.2901089780600462,
+      "image_side": "left_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 66
+    },
+    {
+      "slice_index": 66,
+      "slice_tumor_pixels": 2096,
+      "axial_diameter_mm": 83.69431195728839,
+      "centroid_col_frac": 0.3239848595539122,
+      "image_side": "left_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 66
+    },
+    {
+      "slice_index": 71,
+      "slice_tumor_pixels": 1137,
+      "axial_diameter_mm": 102.65525410951483,
+      "centroid_col_frac": 0.3393009289797713,
+      "image_side": "left_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 66
+    },
+    {
+      "slice_index": 76,
+      "slice_tumor_pixels": 601,
+      "axial_diameter_mm": 60.61771309702537,
+      "centroid_col_frac": 0.4001663893510815,
+      "image_side": "left_half",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 66
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right lung mass with hilar extension/adenopathy",
+    "max_axial_diameter_cm": 3.8,
+    "estimated_volume_cm3": 28.5,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 75,
+    "confidence_0to1": 0.95,
+    "rationale": "The images show a moderately sized, heterogeneous mass in the right lung with central low attenuation suggesting necrosis, along with regional nodal involvement spanning multiple slices."
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "n_paired": 40,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "multislice_design": "5 slices at -30/-15/0/+15/+30 mm from the largest-tumor-area slice, labeled image parts, same structured questions as single-slice",
+  "stack_slices_with_tumor_counts": {
+    "1": 4,
+    "2": 2,
+    "3": 7,
+    "4": 16,
+    "5": 11
+  },
+  "center_slice_matches_single_slice_frac": 1.0,
+  "single": {
+    "diameter": {
+      "spearman": 0.6112946680760607,
+      "spearman_ci95": [
+        0.31167795785508795,
+        0.8392584995370946
+      ],
+      "mae_cm": 2.6036183558606067,
+      "bias_cm": -2.6036183558606067,
+      "mape_pct": 30.312277533261234,
+      "frac_underestimated": 1.0
+    },
+    "volume": {
+      "spearman_log": 0.8481254535546315,
+      "spearman_ci95": [
+        0.693167927224556,
+        0.9194822563534204
+      ],
+      "median_ratio_vlm_over_gt": 0.5430244967208155,
+      "mean_log10_error": -0.26991580952747585,
+      "mae_log10": 0.3215121415973013,
+      "frac_within_2x": 0.575,
+      "frac_underestimated": 0.85
+    },
+    "image_side_accuracy": 0.4,
+    "image_side_counts": {
+      "left_half": 30,
+      "center": 5,
+      "right_half": 5
+    },
+    "image_side_accuracy_if_anatomical": 0.4,
+    "heterogeneity_vs_fo_std_spearman": -0.05445683629868745,
+    "heterogeneity_vs_entropy_spearman": -0.14437628770097288,
+    "spiculation_vs_sphericity_spearman": -0.14087736439063342,
+    "risk": {
+      "spearman_vs_cox_percentile": 0.6390047357682983,
+      "spearman_ci95": [
+        0.35153086371740927,
+        0.8260949732816484
+      ],
+      "mae_percentile_points": 19.475710900473935,
+      "bias_percentile_points": 8.38329383886256,
+      "range": [
+        40.0,
+        75.0
+      ],
+      "cindex": 0.5221932114882507,
+      "cindex_ci95": [
+        0.41153369250357524,
+        0.636140351810382
+      ]
+    },
+    "confidence_mean": 0.9175000000000001,
+    "confidence_vs_abs_diameter_error_spearman": -0.1134964588616275,
+    "confidence_vs_abs_log_volume_error_spearman": -0.010079241490024274
+  },
+  "multi": {
+    "diameter": {
+      "spearman": 0.6304751466024008,
+      "spearman_ci95": [
+        0.34320061579753725,
+        0.826475910583931
+      ],
+      "mae_cm": 2.966118355860607,
+      "bias_cm": -2.966118355860607,
+      "mape_pct": 36.080030864204005,
+      "frac_underestimated": 1.0
+    },
+    "volume": {
+      "spearman_log": 0.9183764420681949,
+      "spearman_ci95": [
+        0.8227442713494943,
+        0.9601587556008943
+      ],
+      "median_ratio_vlm_over_gt": 0.5203513927980822,
+      "mean_log10_error": -0.2630659232188056,
+      "mae_log10": 0.2908022519517795,
+      "frac_within_2x": 0.475,
+      "frac_underestimated": 0.95
+    },
+    "image_side_accuracy": 0.1,
+    "image_side_counts": {
+      "right_half": 22,
+      "left_half": 14,
+      "center": 4
+    },
+    "image_side_accuracy_if_anatomical": 0.725,
+    "heterogeneity_vs_fo_std_spearman": -0.013086449744188102,
+    "heterogeneity_vs_entropy_spearman": -0.31222002145582634,
+    "spiculation_vs_sphericity_spearman": -0.28749354777897645,
+    "risk": {
+      "spearman_vs_cox_percentile": 0.44740100333574107,
+      "spearman_ci95": [
+        0.10868559349375102,
+        0.7224543382558094
+      ],
+      "mae_percentile_points": 21.074289099526066,
+      "bias_percentile_points": 8.33329383886256,
+      "range": [
+        35.0,
+        78.0
+      ],
+      "cindex": 0.5019582245430809,
+      "cindex_ci95": [
+        0.3913615560640732,
+        0.6107427055702918
+      ]
+    },
+    "confidence_mean": 0.9425000000000001,
+    "confidence_vs_abs_diameter_error_spearman": -0.24261145296535042,
+    "confidence_vs_abs_log_volume_error_spearman": 0.048522290593070075
+  },
+  "by_volume_quintile": {
+    "0": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 10.836,
+      "single_volume_median_cm3": 8.25,
+      "multi_volume_median_cm3": 10.5,
+      "single_median_ratio": 0.973,
+      "multi_median_ratio": 0.87,
+      "single_diameter_mae_cm": 1.837,
+      "multi_diameter_mae_cm": 1.887,
+      "stack_slices_with_tumor_median": 2.0
+    },
+    "1": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 26.68,
+      "single_volume_median_cm3": 18.5,
+      "multi_volume_median_cm3": 18.5,
+      "single_median_ratio": 0.696,
+      "multi_median_ratio": 0.595,
+      "single_diameter_mae_cm": 1.992,
+      "multi_diameter_mae_cm": 2.392,
+      "stack_slices_with_tumor_median": 3.5
+    },
+    "2": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 55.51,
+      "single_volume_median_cm3": 35.0,
+      "multi_volume_median_cm3": 28.25,
+      "single_median_ratio": 0.596,
+      "multi_median_ratio": 0.522,
+      "single_diameter_mae_cm": 1.814,
+      "multi_diameter_mae_cm": 2.476,
+      "stack_slices_with_tumor_median": 4.0
+    },
+    "3": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 93.251,
+      "single_volume_median_cm3": 40.25,
+      "multi_volume_median_cm3": 35.0,
+      "single_median_ratio": 0.451,
+      "multi_median_ratio": 0.383,
+      "single_diameter_mae_cm": 3.156,
+      "multi_diameter_mae_cm": 3.268,
+      "stack_slices_with_tumor_median": 4.0
+    },
+    "4": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 243.141,
+      "single_volume_median_cm3": 90.0,
+      "multi_volume_median_cm3": 85.0,
+      "single_median_ratio": 0.277,
+      "multi_median_ratio": 0.299,
+      "single_diameter_mae_cm": 4.22,
+      "multi_diameter_mae_cm": 4.807,
+      "stack_slices_with_tumor_median": 5.0
+    }
+  },
+  "paired": {
+    "diameter_abs_error_cm": {
+      "mean_abs_error_single": 2.6036183558606067,
+      "mean_abs_error_multi": 2.966118355860607,
+      "mean_diff_multi_minus_single": 0.3625,
+      "mean_diff_ci95": [
+        0.20500000000000007,
+        0.535
+      ],
+      "median_diff_multi_minus_single": 0.3000000000000004,
+      "frac_patients_multi_better": 0.075,
+      "frac_patients_multi_worse": 0.675,
+      "wilcoxon_statistic": 59.5,
+      "wilcoxon_p": 0.0003648772357605773
+    },
+    "volume_abs_log10_error": {
+      "mean_abs_error_single": 0.3215121415973013,
+      "mean_abs_error_multi": 0.2908022519517795,
+      "mean_diff_multi_minus_single": -0.030709889645521803,
+      "mean_diff_ci95": [
+        -0.10938326888171489,
+        0.027357641912579136
+      ],
+      "median_diff_multi_minus_single": 0.0,
+      "frac_patients_multi_better": 0.475,
+      "frac_patients_multi_worse": 0.35,
+      "wilcoxon_statistic": 262.0,
+      "wilcoxon_p": 0.7409757802492207
+    },
+    "risk_abs_error_points": {
+      "mean_abs_error_single": 19.475710900473935,
+      "mean_abs_error_multi": 21.074289099526066,
+      "mean_diff_multi_minus_single": 1.5985781990521324,
+      "mean_diff_ci95": [
+        -1.0874259478672987,
+        4.669386848341232
+      ],
+      "median_diff_multi_minus_single": 0.0,
+      "frac_patients_multi_better": 0.375,
+      "frac_patients_multi_worse": 0.4,
+      "wilcoxon_statistic": 204.5,
+      "wilcoxon_p": 0.3880701613425739
+    },
+    "image_side_correct": {
+      "single_only_correct": 13,
+      "multi_only_correct": 1,
+      "mcnemar_exact_p": 0.0018310546875
+    },
+    "volume_within_2x": {
+      "single_only_correct": 6,
+      "multi_only_correct": 2,
+      "mcnemar_exact_p": 0.2890625
+    },
+    "delta_spearman_volume_log": {
+      "delta": 0.07025098851356337,
+      "ci95": [
+        -0.005132301737164049,
+        0.18279860544300083
+      ]
+    },
+    "delta_spearman_risk": {
+      "delta": -0.19160373243255724,
+      "ci95": [
+        -0.4836404040376454,
+        0.05323996339805553
+      ]
+    }
+  }
+}

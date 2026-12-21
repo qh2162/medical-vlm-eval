@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-416",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 47,
+      "slice_tumor_pixels": 27,
+      "axial_diameter_mm": 7.627196949127592,
+      "centroid_col_frac": 0.42136863425925924,
+      "image_side": "center",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 57
+    },
+    {
+      "slice_index": 52,
+      "slice_tumor_pixels": 881,
+      "axial_diameter_mm": 37.186392118476114,
+      "centroid_col_frac": 0.3870623758513053,
+      "image_side": "left_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 57
+    },
+    {
+      "slice_index": 57,
+      "slice_tumor_pixels": 1715,
+      "axial_diameter_mm": 52.589500069672894,
+      "centroid_col_frac": 0.3776569333090379,
+      "image_side": "left_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 57
+    },
+    {
+      "slice_index": 62,
+      "slice_tumor_pixels": 968,
+      "axial_diameter_mm": 38.73150784189832,
+      "centroid_col_frac": 0.37845226949896693,
+      "image_side": "left_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 57
+    },
+    {
+      "slice_index": 67,
+      "slice_tumor_pixels": 258,
+      "axial_diameter_mm": 21.836601342771385,
+      "centroid_col_frac": 0.42079245397286824,
+      "image_side": "center",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 57
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right upper lung mass abutting the mediastinum and pleura",
+    "max_axial_diameter_cm": 4.2,
+    "estimated_volume_cm3": 45.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.95,
+    "rationale": "A moderately sized right lung mass is visible across multiple slices with clear margins and moderate soft-tissue enhancement, spanning roughly 4.5 cm in axial diameter."
+  }
+}

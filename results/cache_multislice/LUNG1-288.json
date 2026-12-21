@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-288",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 55,
+      "slice_tumor_pixels": 136,
+      "axial_diameter_mm": 17.054930856028303,
+      "centroid_col_frac": 0.5481531479779411,
+      "image_side": "center",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 65
+    },
+    {
+      "slice_index": 60,
+      "slice_tumor_pixels": 1719,
+      "axial_diameter_mm": 74.1480440340946,
+      "centroid_col_frac": 0.5716327625072717,
+      "image_side": "center",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 65
+    },
+    {
+      "slice_index": 65,
+      "slice_tumor_pixels": 1940,
+      "axial_diameter_mm": 73.54754056157317,
+      "centroid_col_frac": 0.5868335212628866,
+      "image_side": "right_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 65
+    },
+    {
+      "slice_index": 70,
+      "slice_tumor_pixels": 1848,
+      "axial_diameter_mm": 82.18224570300487,
+      "centroid_col_frac": 0.5875312838203464,
+      "image_side": "right_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 65
+    },
+    {
+      "slice_index": 75,
+      "slice_tumor_pixels": 1166,
+      "axial_diameter_mm": 92.09248446969373,
+      "centroid_col_frac": 0.5438247078687821,
+      "image_side": "center",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 65
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left hilar and perihilar lung mass with mediastinal extension",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 70,
+    "confidence_0to1": 0.9,
+    "rationale": "The images show a moderately large left-sided perihilar NSCLC with irregular borders and central involvement extending over multiple axial slices."
+  }
+}

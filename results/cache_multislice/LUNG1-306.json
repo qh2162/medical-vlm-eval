@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-306",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 44,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 54
+    },
+    {
+      "slice_index": 49,
+      "slice_tumor_pixels": 88,
+      "axial_diameter_mm": 19.53125,
+      "centroid_col_frac": 0.30229048295454547,
+      "image_side": "left_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 54
+    },
+    {
+      "slice_index": 54,
+      "slice_tumor_pixels": 719,
+      "axial_diameter_mm": 34.109861712056606,
+      "centroid_col_frac": 0.2999391515994437,
+      "image_side": "left_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 54
+    },
+    {
+      "slice_index": 59,
+      "slice_tumor_pixels": 178,
+      "axial_diameter_mm": 16.6015625,
+      "centroid_col_frac": 0.30163711376404495,
+      "image_side": "left_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 54
+    },
+    {
+      "slice_index": 64,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 54
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right lung peripheral nodule",
+    "max_axial_diameter_cm": 2.1,
+    "estimated_volume_cm3": 12.5,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 35,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is a relatively small, well-circumscribed peripheral nodule in the right lung with moderate margins and limited overall volume, suggesting a lower-than-average risk relative to advanced NSCLC cohorts."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-346",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 88,
+      "slice_tumor_pixels": 333,
+      "axial_diameter_mm": 86.07610448992308,
+      "centroid_col_frac": 0.5266340559309309,
+      "image_side": "center",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 98
+    },
+    {
+      "slice_index": 93,
+      "slice_tumor_pixels": 384,
+      "axial_diameter_mm": 26.672852116694653,
+      "centroid_col_frac": 0.490936279296875,
+      "image_side": "center",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 98
+    },
+    {
+      "slice_index": 98,
+      "slice_tumor_pixels": 403,
+      "axial_diameter_mm": 118.61516424952336,
+      "centroid_col_frac": 0.5712720998759305,
+      "image_side": "center",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 98
+    },
+    {
+      "slice_index": 103,
+      "slice_tumor_pixels": 183,
+      "axial_diameter_mm": 18.657200365764453,
+      "centroid_col_frac": 0.6710745389344263,
+      "image_side": "right_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 98
+    },
+    {
+      "slice_index": 108,
+      "slice_tumor_pixels": 0,
+      "axial_diameter_mm": null,
+      "centroid_col_frac": null,
+      "image_side": null,
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 98
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "center",
+    "location_description": "bilateral mediastinal and lung lesions",
+    "max_axial_diameter_cm": 2.5,
+    "estimated_volume_cm3": 15,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 75,
+    "confidence_0to1": 0.9,
+    "rationale": "Multiple segmented regions across both lungs and the mediastinum suggest metastatic or multifocal disease, increasing overall risk."
+  }
+}

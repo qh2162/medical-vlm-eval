@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-393",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 83,
+      "slice_tumor_pixels": 2629,
+      "axial_diameter_mm": 103.409622907461,
+      "centroid_col_frac": 0.6290674626759224,
+      "image_side": "right_half",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 93
+    },
+    {
+      "slice_index": 88,
+      "slice_tumor_pixels": 3386,
+      "axial_diameter_mm": 77.0432926692032,
+      "centroid_col_frac": 0.6446558439161252,
+      "image_side": "right_half",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 93
+    },
+    {
+      "slice_index": 93,
+      "slice_tumor_pixels": 3528,
+      "axial_diameter_mm": 76.45929348071634,
+      "centroid_col_frac": 0.6377794607426304,
+      "image_side": "right_half",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 93
+    },
+    {
+      "slice_index": 98,
+      "slice_tumor_pixels": 1516,
+      "axial_diameter_mm": 56.81714143667522,
+      "centroid_col_frac": 0.6434529085587071,
+      "image_side": "right_half",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 93
+    },
+    {
+      "slice_index": 103,
+      "slice_tumor_pixels": 229,
+      "axial_diameter_mm": 23.478154844084585,
+      "centroid_col_frac": 0.6451453329694323,
+      "image_side": "right_half",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 93
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left upper lobe lung mass",
+    "max_axial_diameter_cm": 4.8,
+    "estimated_volume_cm3": 55,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.95,
+    "rationale": "The images show a moderately sized, moderately heterogeneous left lung mass spanning multiple slices with fairly well-defined to slightly irregular margins."
+  }
+}

@@ -9,12 +9,18 @@ general-purpose vision-language model (Gemini 3.5 Flash-Lite) reads a
 single tumor-centered CT slice per patient and answers structured
 questions; every answer is scored against measured ground truth
 (segmented tumor volume/diameter), the trained Cox model's risk
-percentile, and actual survival.
+percentile, and actual survival. A paired follow-up then repeats the
+same questions with a five-slice stack per patient, to test whether
+more image input fixes the failures.
 
 **Headline: the VLM ranks tumor size well but misjudges absolute size,
 texture, location, and risk calibration — with high stated confidence.
-It is a good interface and a poor measurement instrument. Trained
-models should compute; VLMs should communicate.**
+Giving it five slices instead of one improves volume ranking
+(ρ 0.85 → 0.92) but not calibration (median estimate still ~half the
+true volume), and diameter, laterality, and risk impression get worse,
+while stated confidence rises. It is a good interface and a poor
+measurement instrument. Trained models should compute; VLMs should
+communicate.**
 
 ## Methods
 
@@ -23,6 +29,8 @@ flowchart LR
     A[TCIA NSCLC-Radiomics<br/>422 CT + RTSTRUCT] --> B[Stratified sample<br/>40 patients, volume quintiles]
     B --> C[Render largest-tumor<br/>axial slice, contour + 5 cm bar]
     C --> D[Gemini VLM<br/>structured JSON, temp 0]
+    C --> G[5-slice stack, ±30 mm<br/>same questions, paired]
+    G --> D
     D --> E[Score vs ground truth<br/>volume / diameter / Cox / survival]
     B --> F[Faithfulness audit<br/>report from structured features]
 ```
@@ -39,6 +47,16 @@ flowchart LR
 - Ground truth: segmented volume and axial Feret diameter from the
   RTSTRUCT mask; Cox clinical+imaging risk percentile from oncology-agent
   (internal CV C-index 0.608); observed survival.
+- Multi-slice condition: the same 40 patients, five axial slices at
+  fixed offsets from the largest-tumor slice (−30, −15, 0, +15, +30 mm,
+  inferior to superior), each rendered identically (contour where
+  present, 5 cm bar) and sent as five labeled image parts in one call.
+  Identical structured questions; the diameter is asked on the center
+  slice (same ground truth as single-slice) and the volume from the
+  stack. Responses cached (`results/cache_multislice/`). Tumor was
+  present on 1–5 of the 5 slices (median 4; all five in 11/40, i.e.
+  tumor reaching both outer slices). Example stacks:
+  `examples/multislice_cases.md`.
 - Faithfulness audit: for 6 patients, the VLM writes a prognostic
   report from the structured feature table only; every number in the
   report is checked against source values.
@@ -85,6 +103,62 @@ and image coordinates despite explicit prompting).
 - Mean stated confidence 0.92, uncorrelated with actual error
   (ρ = −0.11): confidence is decorative.
 
+### Multi-slice follow-up: better ranking, same calibration, worse elsewhere
+
+Paired comparison on the same 40 patients (single slice vs five-slice
+stack). Paired differences are multi minus single; CIs are paired
+bootstrap, p-values Wilcoxon signed-rank (absolute errors) or exact
+McNemar (correct/incorrect).
+
+| Quantity | Single slice | Five slices | Paired difference |
+|---|---|---|---|
+| Volume ranking, Spearman ρ (log) | 0.85 (0.69–0.92) | 0.92 (0.82–0.96) | Δρ +0.07 (−0.01 to +0.18) |
+| Volume median VLM/GT ratio | 0.54 | 0.52 | — |
+| Volume within 2× of GT | 58% | 48% | McNemar p = 0.29 |
+| Volume MAE, log10 | 0.32 | 0.29 | −0.031 (−0.109 to +0.027), p = 0.74 |
+| Diameter ρ / MAE | 0.61 / 2.6 cm | 0.63 / 3.0 cm | MAE +0.36 cm (+0.21 to +0.54), p = 0.0004 |
+| Image side accuracy | 40% | 10% | McNemar p = 0.0018 |
+| Risk ρ vs Cox / MAE | 0.64 / 19.5 pts | 0.45 / 21.1 pts | Δρ −0.19 (−0.48 to +0.05); MAE +1.6 pts (−1.1 to +4.7), p = 0.39 |
+| Risk range / survival C-index | 40–75 / 0.52 | 35–78 / 0.50 | — |
+| Mean confidence | 0.92 | 0.94 | — |
+
+What the extra slices did and did not do:
+
+- **Volume ranking improved, calibration did not.** Seeing the
+  craniocaudal extent orders patients better (ρ 0.85 → 0.92, though
+  the paired CI just includes zero), but the estimates stay compressed
+  at about half the true volume: median ratio 0.52 vs 0.54, 95% of
+  multi-slice estimates below ground truth (vs 85% single-slice), and
+  in the top volume quintile the median estimate is 85 cm³ against
+  243 cm³ measured (single-slice: 90 cm³). More input does not remove
+  the pull toward "typical" values.
+- **Diameter got worse despite the center slice being in the stack.**
+  Estimates shifted down by 0.36 cm on average; only 3/40 patients
+  improved and 27/40 got worse (p = 0.0004), with every estimate still
+  below the measured Feret diameter. One plausible mechanism is
+  anchoring on the smaller off-center cross-sections; whatever the
+  mechanism, extra slices are not free context — they move answers
+  that were already as good as this setup gets.
+- **Laterality flipped convention, systematically.** Single-slice
+  answers had a left bias (30/40 "left_half", 40% correct). With a
+  stack, the VLM answered the anatomical side instead of the image
+  side: all 25 patients with a non-center ground-truth side were
+  flipped (image-left → "right_half", image-right → "left_half"), for
+  10% accuracy as asked — but 72.5% if the answers are read as
+  anatomical side, vs 40% under that reading for single-slice. The
+  perception is arguably better; the coordinate convention silently
+  changed with the input format, which is its own deployment hazard.
+- **Risk impression did not improve.** ρ vs the Cox percentile fell
+  (0.64 → 0.45, paired CI wide), MAE rose slightly, the range stayed
+  compressed (35–78, bias +8.3 points in both conditions), and the
+  survival C-index stayed at chance (0.50). Texture judgments also
+  stayed uncorrelated with radiomics proxies (heterogeneity vs
+  intensity SD ρ = −0.01; vs entropy ρ = −0.31; spiculation vs
+  sphericity ρ = −0.29).
+- **Confidence rose anyway** (0.92 → 0.94; 34/40 answers at 0.95),
+  uncorrelated with volume error (ρ = +0.05). More slices bought more
+  confidence and better volume ordering — not better measurement.
+
 ### Faithfulness audit (report generation)
 
 6 reports from structured features: 64 numeric claims, **0 unsupported**
@@ -96,10 +170,14 @@ measure and model; the LLM orchestrates and explains.
 
 ## Limitations
 
-- Single slice, single VLM, temperature 0, n = 40: estimates are
-  directional, CIs wide. Multi-slice/3D input and stronger VLMs would
-  likely improve size ranking; the calibration/compression pattern is
-  the finding to retest.
+- Single VLM, temperature 0, one run per condition, n = 40: estimates
+  are directional, CIs wide, and run-to-run variability at temperature
+  0 is unmeasured. The five-slice stack spans a fixed ±30 mm; in
+  11/40 patients tumor reaches both outer slices, so the stack
+  truncates large tumors (a full-volume or extent-adaptive stack might
+  rank volume still better, but would also state the extent more
+  directly). Stronger VLMs remain untested; the calibration/compression
+  pattern is the finding to retest.
 - The red contour and scale bar assist the VLM; without them, detection
   and sizing would be worse. This is a best-case setup.
 - Heterogeneity/necrosis/spiculation have no human-reader ground truth
@@ -118,12 +196,16 @@ pip install -r requirements.txt
 export GEMINI_API_KEY=<your-api-key>
 python -m vlm_eval.run_eval --data-root /path/to/nsclc-radiomics --risk-csv /path/to/cohort_risk_scores.csv
 python -m vlm_eval.analyze
+python -m vlm_eval.run_multislice --data-root /path/to/nsclc-radiomics
+python -m vlm_eval.analyze_multislice
 python -m vlm_eval.faithfulness
 python tests/test_smoke.py
 ```
 
-Cached responses in `results/cache/` make re-analysis free; delete a
-cache file to re-query that patient. Full per-patient rows:
-`results/eval_rows.csv`; summary: `results/summary.json`;
+Cached responses in `results/cache/` and `results/cache_multislice/`
+make re-analysis free; delete a cache file to re-query that patient.
+Full per-patient rows: `results/eval_rows.csv` (single-slice) and
+`results/multislice_rows.csv` (paired single vs multi); summaries:
+`results/summary.json` and `results/multislice_summary.json`;
 faithfulness: `results/faithfulness.json`; illustrative cases:
-`examples/example_cases.md`.
+`examples/example_cases.md` and `examples/multislice_cases.md`.

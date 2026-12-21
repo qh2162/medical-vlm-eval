@@ -88,11 +88,17 @@ def axial_feret_mm(mask2d: np.ndarray, ps: list[float]) -> float:
 
 def render_slice(vol, mask, ps, out_png: Path, size: int = 512) -> dict:
     """Render largest-tumor-area slice; return slice ground truth."""
+    areas = mask.sum(axis=(0, 1))
+    z = int(np.argmax(areas))
+    return render_slice_at(vol, mask, ps, z, out_png, size=size)
+
+
+def render_slice_at(vol, mask, ps, z: int, out_png: Path, size: int = 512) -> dict:
+    """Render axial slice ``z`` (contour + 5 cm bar); return slice ground truth."""
     from PIL import Image, ImageDraw
     from scipy import ndimage
 
     areas = mask.sum(axis=(0, 1))
-    z = int(np.argmax(areas))
     img = vol[:, :, z]
     m = mask[:, :, z]
     lo, hi = 40 - 200, 40 + 200  # soft-tissue window
@@ -111,14 +117,73 @@ def render_slice(vol, mask, ps, out_png: Path, size: int = 512) -> dict:
     out_png.parent.mkdir(parents=True, exist_ok=True)
     pil.save(out_png)
     rows, cols = np.where(m)
-    centroid_col_frac = float(cols.mean() / mask.shape[1]) if len(cols) else float("nan")
-    side = ("left_half" if centroid_col_frac < 0.42 else
-            "right_half" if centroid_col_frac > 0.58 else "center")
+    if len(cols):
+        centroid_col_frac = float(cols.mean() / mask.shape[1])
+        side = ("left_half" if centroid_col_frac < 0.42 else
+                "right_half" if centroid_col_frac > 0.58 else "center")
+        diameter_mm = axial_feret_mm(m, ps)
+    else:  # stack slice beyond the tumor: no contour, no side
+        centroid_col_frac = None
+        side = None
+        diameter_mm = None
     return {
         "slice_index": z,
         "slice_tumor_pixels": int(areas[z]),
-        "axial_diameter_mm": axial_feret_mm(m, ps),
+        "axial_diameter_mm": diameter_mm,
         "centroid_col_frac": centroid_col_frac,
         "image_side": side,
         "png": str(out_png),
     }
+
+
+# Fixed physical offsets (mm) from the largest-tumor-area slice. A fixed
+# spacing keeps the input comparable across patients and states no numeric
+# tumor extent beyond what the images themselves show: outer slices with no
+# contour bound the craniocaudal extent, slices still inside tumor show it
+# continues past the stack.
+MULTISLICE_OFFSETS_MM = (-30.0, -15.0, 0.0, 15.0, 30.0)
+
+
+def multislice_indices(mask, dz: float,
+                       offsets_mm=MULTISLICE_OFFSETS_MM) -> tuple[int, list[int]]:
+    """Return (center z, [z per offset]) clamped to the volume.
+
+    Slices are sorted by ascending ImagePositionPatient z, so a negative
+    offset is inferior and a positive offset is superior.
+    """
+    areas = mask.sum(axis=(0, 1))
+    center = int(np.argmax(areas))
+    zs = [int(min(max(center + round(off / dz), 0), mask.shape[2] - 1))
+          for off in offsets_mm]
+    return center, zs
+
+
+def render_multislice(vol, mask, ps, dz: float, out_dir: Path,
+                      patient_id: str, size: int = 512,
+                      offsets_mm=MULTISLICE_OFFSETS_MM) -> list[dict]:
+    """Render the multi-slice stack; one dict per slice, inferior first."""
+    center, zs = multislice_indices(mask, dz, offsets_mm)
+    out = []
+    for i, (off, z) in enumerate(zip(offsets_mm, zs)):
+        png = out_dir / f"{patient_id}_ms{i + 1}.png"
+        rec = render_slice_at(vol, mask, ps, z, png, size=size)
+        rec.update({
+            "stack_position": i + 1,
+            "offset_mm_nominal": float(off),
+            "offset_mm_actual": float((z - center) * dz),
+            "center_slice_index": center,
+        })
+        out.append(rec)
+    return out
+
+
+def save_montage(pngs: list[Path], out_png: Path, panel: int = 256) -> Path:
+    """Tile slice PNGs into one horizontal strip for documentation."""
+    from PIL import Image
+
+    strip = Image.new("RGB", (panel * len(pngs), panel), (0, 0, 0))
+    for i, p in enumerate(pngs):
+        strip.paste(Image.open(p).convert("RGB").resize((panel, panel)), (i * panel, 0))
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    strip.save(out_png, optimize=True)
+    return out_png

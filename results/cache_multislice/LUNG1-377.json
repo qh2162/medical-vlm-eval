@@ -1,0 +1,82 @@
+{
+  "PatientID": "LUNG1-377",
+  "condition": "multislice_5x15mm",
+  "offsets_mm": [
+    -30.0,
+    -15.0,
+    0.0,
+    15.0,
+    30.0
+  ],
+  "slice_spacing_mm": 3.0,
+  "stack_gt": [
+    {
+      "slice_index": 84,
+      "slice_tumor_pixels": 4026,
+      "axial_diameter_mm": 81.90326697758498,
+      "centroid_col_frac": 0.5639631458022851,
+      "image_side": "center",
+      "stack_position": 1,
+      "offset_mm_nominal": -30.0,
+      "offset_mm_actual": -30.0,
+      "center_slice_index": 94
+    },
+    {
+      "slice_index": 89,
+      "slice_tumor_pixels": 5328,
+      "axial_diameter_mm": 88.74368994403383,
+      "centroid_col_frac": 0.5663201042839715,
+      "image_side": "center",
+      "stack_position": 2,
+      "offset_mm_nominal": -15.0,
+      "offset_mm_actual": -15.0,
+      "center_slice_index": 94
+    },
+    {
+      "slice_index": 94,
+      "slice_tumor_pixels": 5904,
+      "axial_diameter_mm": 91.05103421993367,
+      "centroid_col_frac": 0.5627563807376355,
+      "image_side": "center",
+      "stack_position": 3,
+      "offset_mm_nominal": 0.0,
+      "offset_mm_actual": 0.0,
+      "center_slice_index": 94
+    },
+    {
+      "slice_index": 99,
+      "slice_tumor_pixels": 5112,
+      "axial_diameter_mm": 85.90420164550487,
+      "centroid_col_frac": 0.5759697617126369,
+      "image_side": "center",
+      "stack_position": 4,
+      "offset_mm_nominal": 15.0,
+      "offset_mm_actual": 15.0,
+      "center_slice_index": 94
+    },
+    {
+      "slice_index": 104,
+      "slice_tumor_pixels": 4235,
+      "axial_diameter_mm": 85.94304847145234,
+      "centroid_col_frac": 0.5760362861570248,
+      "image_side": "center",
+      "stack_position": 5,
+      "offset_mm_nominal": 30.0,
+      "offset_mm_actual": 30.0,
+      "center_slice_index": 94
+    }
+  ],
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "center",
+    "location_description": "anterior mediastinum and retrosternal region",
+    "max_axial_diameter_cm": 6.8,
+    "estimated_volume_cm3": 185.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 2,
+    "risk_percentile_0to100": 75,
+    "confidence_0to1": 0.95,
+    "rationale": "Large anterior mediastinal/retrosternal mass invading local structures with a well-defined lobulated margin across multiple axial slices."
+  }
+}
