@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-048",
+  "slice_gt": {
+    "slice_index": 81,
+    "slice_tumor_pixels": 1383,
+    "axial_diameter_mm": 49.11051156515686,
+    "centroid_col_frac": 0.41178879699927695,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-048.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right posterior lung mass abutting the chest wall",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.9,
+    "rationale": "The axial CT slice shows a moderately sized, heterogeneous mass in the right posterior hemithorax with irregular margins and areas suggestive of necrosis."
+  }
+}

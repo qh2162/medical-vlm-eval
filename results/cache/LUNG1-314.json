@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-314",
+  "slice_gt": {
+    "slice_index": 47,
+    "slice_tumor_pixels": 2236,
+    "axial_diameter_mm": 66.38470468498961,
+    "centroid_col_frac": 0.6601606174530411,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-314.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left posterior mediastinal / perihilar region",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 45.0,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 65.0,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is located in the left posterior chest with central hypodensity suggestive of necrosis. Its size and central location suggest intermediate-to-high risk in an NSCLC cohort."
+  }
+}

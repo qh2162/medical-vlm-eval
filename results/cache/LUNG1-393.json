@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-393",
+  "slice_gt": {
+    "slice_index": 93,
+    "slice_tumor_pixels": 3528,
+    "axial_diameter_mm": 76.45929348071634,
+    "centroid_col_frac": 0.6377794607426304,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-393.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left posterior lower lobe mass abutting mediastinum",
+    "max_axial_diameter_cm": 5.2,
+    "estimated_volume_cm3": 45.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.9,
+    "rationale": "A moderately sized soft-tissue mass is present in the left posterior hemithorax with central hypodensities suggestive of necrosis."
+  }
+}

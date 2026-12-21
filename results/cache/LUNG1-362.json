@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-362",
+  "slice_gt": {
+    "slice_index": 89,
+    "slice_tumor_pixels": 1625,
+    "axial_diameter_mm": 74.50730296957998,
+    "centroid_col_frac": 0.5978221153846154,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-362.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "center",
+    "location_description": "central mediastinal/hilar mass",
+    "max_axial_diameter_cm": 4.2,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 70,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is centrally located with moderately irregular borders and intermediate heterogeneity on this axial CT slice."
+  }
+}

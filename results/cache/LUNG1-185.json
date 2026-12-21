@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-185",
+  "slice_gt": {
+    "slice_index": 93,
+    "slice_tumor_pixels": 1629,
+    "axial_diameter_mm": 51.559317926054845,
+    "centroid_col_frac": 0.44001784069981587,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-185.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right upper lobe anterior mass near mediastinum",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is clearly outlined by the red contour in the right upper anterior lung region, demonstrating moderate size, irregular borders, and intermediate heterogeneity."
+  }
+}

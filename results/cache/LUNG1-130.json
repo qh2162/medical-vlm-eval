@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-130",
+  "slice_gt": {
+    "slice_index": 63,
+    "slice_tumor_pixels": 3996,
+    "axial_diameter_mm": 96.69941402285373,
+    "centroid_col_frac": 0.493481274242993,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-130.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "center",
+    "location_description": "anterior mediastinum and right paratracheal region",
+    "max_axial_diameter_cm": 6.5,
+    "estimated_volume_cm3": 85.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 70,
+    "confidence_0to1": 0.9,
+    "rationale": "Large centrally located mass in the mediastinal region encasing major structures, suggesting locally advanced disease."
+  }
+}

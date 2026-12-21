@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-342",
+  "slice_gt": {
+    "slice_index": 66,
+    "slice_tumor_pixels": 2096,
+    "axial_diameter_mm": 83.69431195728839,
+    "centroid_col_frac": 0.3239848595539122,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-342.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right mid lung zone, peripheral with cavitation",
+    "max_axial_diameter_cm": 4.2,
+    "estimated_volume_cm3": 35.5,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.9,
+    "rationale": "The axial CT image displays a moderately sized cavitary mass in the right lung with heterogeneous internal attenuation and irregular borders."
+  }
+}

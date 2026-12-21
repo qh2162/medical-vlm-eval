@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-240",
+  "slice_gt": {
+    "slice_index": 99,
+    "slice_tumor_pixels": 898,
+    "axial_diameter_mm": 132.48537954603532,
+    "centroid_col_frac": 0.4230799345768374,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-240.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right upper posterior lung lobe",
+    "max_axial_diameter_cm": 3.8,
+    "estimated_volume_cm3": 15.5,
+    "heterogeneity_1to5": 5,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor shows prominent internal low-attenuation regions indicative of necrosis and cavity formation. It exhibits irregular margins and moderate size in the right upper lung zone."
+  }
+}

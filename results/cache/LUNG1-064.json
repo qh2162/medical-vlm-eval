@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-064",
+  "slice_gt": {
+    "slice_index": 53,
+    "slice_tumor_pixels": 959,
+    "axial_diameter_mm": 41.965533536463006,
+    "centroid_col_frac": 0.3346198025286757,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-064.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right mid-lung periphery",
+    "max_axial_diameter_cm": 3.8,
+    "estimated_volume_cm3": 22.5,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 55,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is moderately sized and located in the right lung periphery. It has relatively smooth to mildly irregular borders without obvious central necrosis."
+  }
+}

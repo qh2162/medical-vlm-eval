@@ -1,0 +1,22 @@
+{
+  "PatientID": "LUNG1-062",
+  "source": {
+    "age": 52.7118,
+    "gender": "female",
+    "Overall.Stage": "IIIb",
+    "Histology": "nos",
+    "shape_volume_cm3": 16.368263291999998,
+    "shape_max_diameter_mm": 123.0,
+    "fo_mean": 73.86949157714844,
+    "fo_std": 74.09833526611328,
+    "fo_entropy": 3.4815097707596827,
+    "cox_percentile": 49.28909952606635,
+    "clinical_percentile": 7.345971563981042
+  },
+  "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Profile:** \nA 52.71-year-old female presents with Stage IIIb NSCLC of \"nos\" histology. \n\n**Tumor Characteristics:** \nVolumetric and radiomic analysis demonstrates a tumor volume of 16.37 cm\u00b3 with a maximum diameter of 123.0 mm. Image intensity features show a mean first-order value of 73.87, a standard deviation of 74.10, and an entropy of 3.48.\n\n**Prognostic Assessment:** \nRisk stratification using a combined clinical and imaging Cox model yields a mortality-risk percentile of 49.29% (cox_percentile). In contrast, the risk percentile derived exclusively from clinical variables is significantly lower at 7.35% (clinical_percentile). \n\n**Summary:** \nThe patient is a 52.71-year-old female with Stage IIIb NSCLC. While baseline clinical variables place her in the lower decile of clinical risk (7.35th percentile), the integration of quantitative imaging features elevates her overall mortality-risk percentile to the mid-range (49.29th percentile), driven by a large maximum tumor diameter of 123.0 mm despite a relatively modest tumor volume of 16.37 cm\u00b3.",
+  "audit": {
+    "n_numbers": 13,
+    "n_supported": 13,
+    "unsupported": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-210",
+  "slice_gt": {
+    "slice_index": 63,
+    "slice_tumor_pixels": 1404,
+    "axial_diameter_mm": 49.50699943608038,
+    "centroid_col_frac": 0.5910512375356125,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-210.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left hilar or peribronchial region",
+    "max_axial_diameter_cm": 3.8,
+    "estimated_volume_cm3": 25.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is located in the left hilum with moderate size and soft-tissue attenuation, likely representing central non-small cell lung cancer."
+  }
+}

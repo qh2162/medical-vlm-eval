@@ -1,0 +1,22 @@
+{
+  "PatientID": "LUNG1-342",
+  "source": {
+    "age": 74.1437,
+    "gender": "male",
+    "Overall.Stage": "IIIa",
+    "Histology": "large cell",
+    "shape_volume_cm3": 79.8654556274414,
+    "shape_max_diameter_mm": 114.0,
+    "fo_mean": -61.63761520385742,
+    "fo_std": 151.66024780273438,
+    "fo_entropy": 4.415202216235304,
+    "cox_percentile": 44.78672985781991,
+    "clinical_percentile": 83.88625592417061
+  },
+  "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Profile:** \nThe patient is a 74.1-year-old male diagnosed with Stage IIIa large cell non-small cell lung cancer. \n\n**Tumor Characteristics:** \nQuantitative imaging analysis reveals a tumor volume of 79.87 cm\u00b3 with a maximum diameter of 114.0 mm. Intensity metrics of the lesion demonstrate a mean CT attenuation of -61.64 HU, a standard deviation of 151.66 HU, and a textural entropy of 4.42. \n\n**Prognostic Assessment:** \nRisk stratification using integrated clinical and imaging data yields a combined Cox mortality-risk percentile of 44.79%. This places the patient near the median risk relative to the reference cohort when accounting for both volumetric/radiomic features and staging. Conversely, the risk percentile derived exclusively from clinical variables is considerably higher at 83.88%, indicating a moderately high clinical risk profile that is partially mitigated by the combined model assessment. \n\nOverall, the data characterizes a large Stage IIIa tumor in an elderly male patient, with divergent risk percentiles highlighting the distinct contributions of clinical parameters versus integrated radiomic-clinical modeling in establishing individual prognosis.",
+  "audit": {
+    "n_numbers": 8,
+    "n_supported": 8,
+    "unsupported": []
+  }
+}

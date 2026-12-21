@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-353",
+  "slice_gt": {
+    "slice_index": 85,
+    "slice_tumor_pixels": 2775,
+    "axial_diameter_mm": 186.58733771273592,
+    "centroid_col_frac": 0.3801759572072072,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-353.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right posterior peripheral lung mass",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.95,
+    "rationale": "A moderately large, heterogeneous mass with irregular borders is outlined in the right posterior lung parenchyma. The size and irregular margins suggest locally advanced NSCLC."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-346",
+  "slice_gt": {
+    "slice_index": 98,
+    "slice_tumor_pixels": 403,
+    "axial_diameter_mm": 118.61516424952336,
+    "centroid_col_frac": 0.5712720998759305,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-346.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left mid lung and mediastinum",
+    "max_axial_diameter_cm": 1.2,
+    "estimated_volume_cm3": 1.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 2,
+    "risk_percentile_0to100": 45,
+    "confidence_0to1": 0.85,
+    "rationale": "Small lesions are outlined by red contours in the lung parenchyma and mediastinal region, suggesting small nodular disease."
+  }
+}

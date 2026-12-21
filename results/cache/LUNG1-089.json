@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-089",
+  "slice_gt": {
+    "slice_index": 70,
+    "slice_tumor_pixels": 679,
+    "axial_diameter_mm": 51.67027784906909,
+    "centroid_col_frac": 0.485867889359352,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-089.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "center",
+    "location_description": "upper mediastinum",
+    "max_axial_diameter_cm": 3.8,
+    "estimated_volume_cm3": 18.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.85,
+    "rationale": "The tumor is located in the upper mediastinum with moderate size and infiltration. The contours are irregular but moderately well-defined on this soft-tissue window."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-288",
+  "slice_gt": {
+    "slice_index": 65,
+    "slice_tumor_pixels": 1940,
+    "axial_diameter_mm": 73.54754056157317,
+    "centroid_col_frac": 0.5868335212628866,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-288.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left lung hilum/mediastinum",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.9,
+    "rationale": "The axial slice demonstrates a moderately large, irregular mass in the left hilum with locally invasive features, placing the patient at an above-average risk level relative to typical NSCLC cohorts."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-347",
+  "slice_gt": {
+    "slice_index": 49,
+    "slice_tumor_pixels": 1211,
+    "axial_diameter_mm": 69.58307627860765,
+    "centroid_col_frac": 0.5569131915772089,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-347.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "center",
+    "location_description": "mediastinal/hilar lymph node involvement",
+    "max_axial_diameter_cm": 3.2,
+    "estimated_volume_cm3": 18.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 2,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.85,
+    "rationale": "The red contours outline bilateral hilar or mediastinal masses/nodes in the central chest. The estimated diameter and volume suggest moderate tumor burden associated with nodal involvement."
+  }
+}

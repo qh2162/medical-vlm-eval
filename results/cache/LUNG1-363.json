@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-363",
+  "slice_gt": {
+    "slice_index": 56,
+    "slice_tumor_pixels": 895,
+    "axial_diameter_mm": 48.80858984218672,
+    "centroid_col_frac": 0.5617100209497207,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-363.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left posterior lower lobe abutting pleura",
+    "max_axial_diameter_cm": 3.8,
+    "estimated_volume_cm3": 18.5,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 2,
+    "risk_percentile_0to100": 40,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is moderately sized and located in the posterior left hemithorax, with relatively smooth margins and homogeneous appearance suggesting moderate risk."
+  }
+}

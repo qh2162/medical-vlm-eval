@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-125",
+  "slice_gt": {
+    "slice_index": 70,
+    "slice_tumor_pixels": 2639,
+    "axial_diameter_mm": 93.32267996580467,
+    "centroid_col_frac": 0.39729700525767336,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-125.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "Right upper lung / mediastinal region",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.9,
+    "rationale": "The axial CT slice demonstrates a moderately sized mass in the right hemithorax/mediastinum with irregular margins. The estimated dimensions and visual appearance suggest moderate overall tumor burden and risk profile."
+  }
+}

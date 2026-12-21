@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-306",
+  "slice_gt": {
+    "slice_index": 54,
+    "slice_tumor_pixels": 719,
+    "axial_diameter_mm": 34.109861712056606,
+    "centroid_col_frac": 0.2999391515994437,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-306.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right peripheral lung mass abutting pleura",
+    "max_axial_diameter_cm": 2.5,
+    "estimated_volume_cm3": 8.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 45,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is a moderately sized peripheral nodule with relatively smooth margins and homogeneous soft-tissue density. Its modest size suggests a lower risk profile compared to larger, more locally advanced NSCLC cohorts."
+  }
+}

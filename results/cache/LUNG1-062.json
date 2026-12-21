@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-062",
+  "slice_gt": {
+    "slice_index": 54,
+    "slice_tumor_pixels": 538,
+    "axial_diameter_mm": 32.769576210259395,
+    "centroid_col_frac": 0.6346567146840149,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-062.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left hilar region",
+    "max_axial_diameter_cm": 3.2,
+    "estimated_volume_cm3": 18.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 55,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is located in the left hilum with moderate size and relatively smooth margins, indicating standard intermediate stage risk for NSCLC."
+  }
+}

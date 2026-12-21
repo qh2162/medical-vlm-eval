@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-377",
+  "slice_gt": {
+    "slice_index": 94,
+    "slice_tumor_pixels": 5904,
+    "axial_diameter_mm": 91.05103421993367,
+    "centroid_col_frac": 0.5627563807376355,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-377.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "center",
+    "location_description": "anterior mediastinum invading chest wall",
+    "max_axial_diameter_cm": 7.5,
+    "estimated_volume_cm3": 150.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 2,
+    "risk_percentile_0to100": 75,
+    "confidence_0to1": 0.95,
+    "rationale": "A large anterior mediastinal mass is outlined in red, showing local invasion of the anterior chest wall and mediastinum, suggesting locally advanced disease with higher than average risk."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "PatientID": "LUNG1-360",
+  "source": {
+    "age": 75.4329,
+    "gender": "male",
+    "Overall.Stage": "IIIb",
+    "Histology": "squamous cell carcinoma",
+    "shape_volume_cm3": 110.54134368896484,
+    "shape_max_diameter_mm": 96.6796875,
+    "fo_mean": -203.39666748046875,
+    "fo_std": 269.0824890136719,
+    "fo_entropy": 4.614121788894648,
+    "cox_percentile": 79.38388625592417,
+    "clinical_percentile": 89.57345971563981
+  },
+  "report": "**Patient Profile:** 75-year-old male with Stage IIIb squamous cell carcinoma of the lung.\n\n**Tumor Characteristics:** The primary tumor volume is 110.54 cm\u00b3, with a maximum diameter of 96.68 mm. First-order imaging statistics show a mean intensity of -203.40 HU, a standard deviation of 269.08 HU, and an entropy of 4.61.\n\n**Prognostic Assessment:** \n* **Clinical Prognostication:** The clinical variable-based model places the patient at the 89.57th percentile of mortality risk.\n* **Integrated Prognostication:** The combined clinical and imaging Cox model places the patient at the 79.38th percentile of mortality risk. \n\n**Summary:** This 75-year-old male presents with advanced (Stage IIIb) squamous cell carcinoma and a large tumor burden. Risk stratification indicates a high mortality risk, with the clinical-only model yielding an 89.57th percentile rank and the integrated Cox model placing the patient slightly lower at the 79.38th percentile.",
+  "audit": {
+    "n_numbers": 11,
+    "n_supported": 11,
+    "unsupported": []
+  }
+}

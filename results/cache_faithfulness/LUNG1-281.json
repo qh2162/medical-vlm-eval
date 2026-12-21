@@ -1,0 +1,22 @@
+{
+  "PatientID": "LUNG1-281",
+  "source": {
+    "age": 59.0329,
+    "gender": "male",
+    "Overall.Stage": "II",
+    "Histology": "large cell",
+    "shape_volume_cm3": 3.1557083129882812,
+    "shape_max_diameter_mm": 26.3671875,
+    "fo_mean": -77.92656707763672,
+    "fo_std": 170.76687622070312,
+    "fo_entropy": 4.970350327277434,
+    "cox_percentile": 17.535545023696685,
+    "clinical_percentile": 17.061611374407583
+  },
+  "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Demographics & Clinical Profile**\n* **Age / Gender:** 59.0 years, male\n* **Overall Stage:** II\n* **Histology:** Large cell carcinoma\n\n**Tumor Morphometric & Quantitative Imaging Findings**\n* **Volume:** 3.16 cm\u00b3\n* **Maximum Diameter:** 26.37 mm\n* **First-Order Intensity Metrics:** Mean -77.93 HU, Standard Deviation 170.77 HU, Entropy 4.97\n\n**Prognostic Risk Stratification**\n* **Clinical Percentile:** 17.06%\n* **Combined Cox Model Percentile (Clinical + Imaging):** 17.54%\n\n**Summary**\nThis 59-year-old male presents with Stage II large cell NSCLC. Quantitative imaging reveals a small tumor volume (3.16 cm\u00b3) with a maximum diameter of 26.37 mm and an entropy of 4.97. \n\nPrognostic evaluation places the patient in a favorable low-risk category based on risk percentiles. The clinical-only model yields a mortality-risk percentile of 17.06%, while the combined Cox model (incorporating both clinical variables and quantitative imaging features) yields a comparable mortality-risk percentile of 17.54%.",
+  "audit": {
+    "n_numbers": 14,
+    "n_supported": 14,
+    "unsupported": []
+  }
+}

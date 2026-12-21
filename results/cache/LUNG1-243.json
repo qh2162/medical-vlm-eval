@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-243",
+  "slice_gt": {
+    "slice_index": 66,
+    "slice_tumor_pixels": 944,
+    "axial_diameter_mm": 41.54696755113798,
+    "centroid_col_frac": 0.338207180217161,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-243.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right upper lung zone",
+    "max_axial_diameter_cm": 3.2,
+    "estimated_volume_cm3": 18.5,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 55,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is moderately sized with irregular borders located in the right lung parenchyma. Its volume and appearance correspond to a typical intermediate-stage NSCLC presentation."
+  }
+}

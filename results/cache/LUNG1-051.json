@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-051",
+  "slice_gt": {
+    "slice_index": 32,
+    "slice_tumor_pixels": 2842,
+    "axial_diameter_mm": 61.15807934316865,
+    "centroid_col_frac": 0.370298617830753,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-051.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right lower lobe posterior",
+    "max_axial_diameter_cm": 4.1,
+    "estimated_volume_cm3": 35.5,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 60,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is moderately sized and located in the right lower lobe, exhibiting a moderately well-defined margin with mild heterogeneity."
+  }
+}

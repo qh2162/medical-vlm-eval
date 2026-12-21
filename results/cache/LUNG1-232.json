@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-232",
+  "slice_gt": {
+    "slice_index": 93,
+    "slice_tumor_pixels": 1317,
+    "axial_diameter_mm": 56.44666412741572,
+    "centroid_col_frac": 0.5554645975702354,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-232.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left paratracheal and upper mediastinal mass",
+    "max_axial_diameter_cm": 4.5,
+    "estimated_volume_cm3": 35.0,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 75,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is centrally located in the left upper hemithorax with mediastinal extension and irregular borders, showing moderate internal heterogeneity and suspected central necrosis."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-312",
+  "slice_gt": {
+    "slice_index": 99,
+    "slice_tumor_pixels": 3648,
+    "axial_diameter_mm": 83.89348279263488,
+    "centroid_col_frac": 0.41098718475877194,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-312.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right upper lung apex with cavitation",
+    "max_axial_diameter_cm": 6.2,
+    "estimated_volume_cm3": 85.0,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 75,
+    "confidence_0to1": 0.9,
+    "rationale": "Large cavitary tumor in the right apical lung region with irregular borders and central necrosis contributing to higher overall risk."
+  }
+}

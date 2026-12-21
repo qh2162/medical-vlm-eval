@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-126",
+  "slice_gt": {
+    "slice_index": 52,
+    "slice_tumor_pixels": 1848,
+    "axial_diameter_mm": 100.81795903636322,
+    "centroid_col_frac": 0.5463201349431818,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-126.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left hilar and perihilar region",
+    "max_axial_diameter_cm": 6.2,
+    "estimated_volume_cm3": 85.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 75,
+    "confidence_0to1": 0.95,
+    "rationale": "A large centrally located mass is outlined with red in the left hemithorax involving the hilar region, with moderately irregular margins."
+  }
+}

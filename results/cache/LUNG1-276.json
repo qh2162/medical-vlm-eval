@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-276",
+  "slice_gt": {
+    "slice_index": 31,
+    "slice_tumor_pixels": 4854,
+    "axial_diameter_mm": 103.07708551895533,
+    "centroid_col_frac": 0.6114319375772559,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-276.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left posterior lower thorax near spine",
+    "max_axial_diameter_cm": 6.8,
+    "estimated_volume_cm3": 95.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 75.0,
+    "confidence_0to1": 0.95,
+    "rationale": "Large mass in the left lower hemithorax with a moderately irregular margin. The estimated volume and size suggest an advanced T-stage contributing to higher mortality risk."
+  }
+}

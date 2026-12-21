@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-115",
+  "slice_gt": {
+    "slice_index": 71,
+    "slice_tumor_pixels": 3951,
+    "axial_diameter_mm": 95.46366726445264,
+    "centroid_col_frac": 0.42520979657048846,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-115.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "right_half",
+    "location_description": "right posterior lung mass with central cavitation",
+    "max_axial_diameter_cm": 6.8,
+    "estimated_volume_cm3": 115.0,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 75,
+    "confidence_0to1": 0.95,
+    "rationale": "Large cavitary mass in the right posterior lung with internal gas-fluid or necrotic areas, significantly larger than average with moderate to high overall tumor burden."
+  }
+}

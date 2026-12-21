@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-152",
+  "slice_gt": {
+    "slice_index": 68,
+    "slice_tumor_pixels": 399,
+    "axial_diameter_mm": 26.38526579317636,
+    "centroid_col_frac": 0.4040423323934837,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-152.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right anterior lung",
+    "max_axial_diameter_cm": 2.1,
+    "estimated_volume_cm3": 4.5,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": true,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 45,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is relatively small and localized to the anterior right lung with irregular margins and internal low attenuation suggestive of necrosis."
+  }
+}

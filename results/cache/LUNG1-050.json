@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-050",
+  "slice_gt": {
+    "slice_index": 43,
+    "slice_tumor_pixels": 621,
+    "axial_diameter_mm": 44.82503257109801,
+    "centroid_col_frac": 0.6661571557971014,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-050.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left posterior chest wall invading adjacent rib",
+    "max_axial_diameter_cm": 3.1,
+    "estimated_volume_cm3": 8.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is located in the left posterior thoracic region with direct involvement of the rib, showing moderately irregular borders and intermediate heterogeneity."
+  }
+}

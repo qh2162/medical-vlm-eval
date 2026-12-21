@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-391",
+  "slice_gt": {
+    "slice_index": 46,
+    "slice_tumor_pixels": 765,
+    "axial_diameter_mm": 37.56910949545185,
+    "centroid_col_frac": 0.6498468137254902,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-391.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left lower lobe peripheral lung mass",
+    "max_axial_diameter_cm": 3.2,
+    "estimated_volume_cm3": 18.5,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 45,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is a moderately-sized peripheral mass in the left lower lobe with fairly well-defined borders and limited internal heterogeneity."
+  }
+}

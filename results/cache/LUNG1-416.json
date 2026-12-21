@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-416",
+  "slice_gt": {
+    "slice_index": 57,
+    "slice_tumor_pixels": 1715,
+    "axial_diameter_mm": 52.589500069672894,
+    "centroid_col_frac": 0.3776569333090379,
+    "image_side": "left_half",
+    "png": "examples/slices/LUNG1-416.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right upper lobe mass abutting mediastinum",
+    "max_axial_diameter_cm": 4.8,
+    "estimated_volume_cm3": 35.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 65,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is clearly outlined by the red contour in the right lung with lobulated and moderately irregular margins. Its size is approaching 5 cm based on the scale bar."
+  }
+}

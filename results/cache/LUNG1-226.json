@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-226",
+  "slice_gt": {
+    "slice_index": 26,
+    "slice_tumor_pixels": 915,
+    "axial_diameter_mm": 42.00354134298158,
+    "centroid_col_frac": 0.4549927424863388,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-226.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "Right posterior lower lobe adjacent to spine",
+    "max_axial_diameter_cm": 2.8,
+    "estimated_volume_cm3": 12.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 45,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is moderately sized and well-circumscribed in the right posterior lung field adjacent to the vertebral body. Given the relatively small size and moderate spiculation, the mortality risk percentile is estimated around the median for NSCLC cohorts."
+  }
+}

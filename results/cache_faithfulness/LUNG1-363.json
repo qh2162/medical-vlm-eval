@@ -1,0 +1,22 @@
+{
+  "PatientID": "LUNG1-363",
+  "source": {
+    "age": 68.3178,
+    "gender": "male",
+    "Overall.Stage": "IIIb",
+    "Histology": "squamous cell carcinoma",
+    "shape_volume_cm3": 28.40423583984375,
+    "shape_max_diameter_mm": 101.5625,
+    "fo_mean": -52.2552375793457,
+    "fo_std": 136.63551330566406,
+    "fo_entropy": 4.251704585351925,
+    "cox_percentile": 18.246445497630333,
+    "clinical_percentile": 69.43127962085308
+  },
+  "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Profile:** \nThe patient is a 68-year-old male diagnosed with stage IIIb squamous cell carcinoma. \n\n**Tumor Characteristics:** \nQuantitative imaging and volumetric analysis indicate a tumor volume of 28.40 cm\u00b3, with a maximum tumor diameter of 101.56 mm. First-order imaging statistics show a mean intensity of -52.26 (standard deviation 136.64) and an image entropy of 4.25.\n\n**Prognostic Risk Assessment:** \nRisk stratification is evaluated using percentile models, where higher percentiles indicate a greater mortality risk. Based on clinical variables alone, the patient's clinical risk percentile is 69.43%. However, when integrating both clinical and quantitative imaging features into the trained Cox model, the combined mortality-risk percentile drops substantially to 18.25%. \n\n**Summary:** \nDespite an advanced clinical stage (IIIb) and a high clinical-only risk percentile (69.43%), the inclusion of quantitative imaging features significantly lowers the overall mortality-risk estimate (Cox percentile of 18.25%). This suggests a more favorable risk profile than suggested by clinical variables alone, supporting a personalized approach to ongoing management and monitoring.",
+  "audit": {
+    "n_numbers": 10,
+    "n_supported": 10,
+    "unsupported": []
+  }
+}

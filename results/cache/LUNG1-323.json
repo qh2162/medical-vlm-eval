@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-323",
+  "slice_gt": {
+    "slice_index": 76,
+    "slice_tumor_pixels": 865,
+    "axial_diameter_mm": 40.3356961485613,
+    "centroid_col_frac": 0.5581263547687861,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-323.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left hilar region",
+    "max_axial_diameter_cm": 3.4,
+    "estimated_volume_cm3": 18.5,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 55,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is located in the left hilum with moderate size and lobulated margins. Overall features suggest average risk for a localized NSCLC cohort."
+  }
+}

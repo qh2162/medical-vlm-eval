@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-077",
+  "slice_gt": {
+    "slice_index": 61,
+    "slice_tumor_pixels": 1874,
+    "axial_diameter_mm": 69.5282324661233,
+    "centroid_col_frac": 0.6264893359791889,
+    "image_side": "right_half",
+    "png": "examples/slices/LUNG1-077.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left anterior chest wall and lung apex",
+    "max_axial_diameter_cm": 6.5,
+    "estimated_volume_cm3": 85.0,
+    "heterogeneity_1to5": 3,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 70.0,
+    "confidence_0to1": 0.95,
+    "rationale": "The tumor is large and involves the anterior chest wall with irregular borders, suggesting locally advanced disease."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "n": 40,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "diameter": {
+    "spearman": 0.6112946680760607,
+    "spearman_ci95": [
+      0.31167795785508795,
+      0.8392584995370946
+    ],
+    "pearson": 0.42847722711814046,
+    "n": 40,
+    "mae_cm": 2.6036183558606067,
+    "bias_cm": -2.6036183558606067,
+    "mape_pct": 30.312277533261234
+  },
+  "volume": {
+    "spearman": 0.8481254535546315,
+    "spearman_ci95": [
+      0.693167927224556,
+      0.9194822563534204
+    ],
+    "pearson": 0.816875814935352,
+    "n": 40,
+    "median_ratio_vlm_over_gt": 0.5430244967208155,
+    "mean_log10_error": -0.26991580952747585,
+    "frac_within_2x": 0.575
+  },
+  "image_side_accuracy": 0.4,
+  "heterogeneity_vs_fo_std": {
+    "spearman": -0.05445683629868745,
+    "spearman_ci95": [
+      -0.35734636895074046,
+      0.28117837357404757
+    ],
+    "pearson": -0.020091396832959185,
+    "n": 40
+  },
+  "heterogeneity_vs_entropy": {
+    "spearman": -0.14437628770097288,
+    "spearman_ci95": [
+      -0.4628708768892067,
+      0.19461683676051192
+    ],
+    "pearson": -0.08023997942018832,
+    "n": 40
+  },
+  "spiculation_vs_sphericity": {
+    "spearman": -0.14087736439063342,
+    "spearman_ci95": [
+      -0.41820596932234694,
+      0.1842912608567375
+    ],
+    "pearson": -0.1457460785898628,
+    "n": 40
+  },
+  "risk_vs_cox_percentile": {
+    "spearman": 0.6390047357682983,
+    "spearman_ci95": [
+      0.35153086371740927,
+      0.8260949732816484
+    ],
+    "pearson": 0.7044578638602701,
+    "n": 40
+  },
+  "risk_percentile_mae": 19.475710900473935,
+  "risk_percentile_bias": 8.38329383886256,
+  "cindex_vlm_risk": {
+    "c": 0.5221932114882507,
+    "ci95": [
+      0.41153369250357524,
+      0.636140351810382
+    ]
+  },
+  "cindex_cox_combined": {
+    "c": 0.5391644908616188,
+    "ci95": [
+      0.4329966728327527,
+      0.6571442663919153
+    ]
+  },
+  "cindex_cox_clinical": {
+    "c": 0.4934725848563969,
+    "ci95": [
+      0.38263504043126684,
+      0.5994893549267583
+    ]
+  },
+  "cindex_tumor_volume": {
+    "c": 0.5574412532637075,
+    "ci95": [
+      0.4480421052631579,
+      0.6778277709127838
+    ]
+  },
+  "cindex_vlm_diameter": {
+    "c": 0.5757180156657964,
+    "ci95": [
+      0.4678327245357699,
+      0.68960921232139
+    ]
+  },
+  "confidence_mean": 0.9175000000000001,
+  "confidence_vs_diameter_error": {
+    "spearman": 0.08105390031561187,
+    "spearman_ci95": [
+      -0.25723498503717385,
+      0.4128366403739759
+    ],
+    "pearson": 0.11285472011906711,
+    "n": 40
+  },
+  "confidence_vs_abs_error": {
+    "spearman": -0.1134964588616275,
+    "spearman_ci95": [
+      -0.43847734882999945,
+      0.2176197563156776
+    ],
+    "pearson": -0.030660018354899742,
+    "n": 40
+  },
+  "by_volume_quintile": {
+    "0": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 10.836,
+      "vlm_volume_median_cm3": 8.25,
+      "diameter_mae_cm": 1.837,
+      "risk_mae_percentile": 24.402
+    },
+    "1": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 26.68,
+      "vlm_volume_median_cm3": 18.5,
+      "diameter_mae_cm": 1.992,
+      "risk_mae_percentile": 19.114
+    },
+    "2": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 55.51,
+      "vlm_volume_median_cm3": 35.0,
+      "diameter_mae_cm": 1.814,
+      "risk_mae_percentile": 18.969
+    },
+    "3": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 93.251,
+      "vlm_volume_median_cm3": 40.25,
+      "diameter_mae_cm": 3.156,
+      "risk_mae_percentile": 17.808
+    },
+    "4": {
+      "n": 8.0,
+      "gt_volume_median_cm3": 243.141,
+      "vlm_volume_median_cm3": 90.0,
+      "diameter_mae_cm": 4.22,
+      "risk_mae_percentile": 17.085
+    }
+  }
+}

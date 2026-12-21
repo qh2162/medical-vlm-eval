@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-223",
+  "slice_gt": {
+    "slice_index": 75,
+    "slice_tumor_pixels": 439,
+    "axial_diameter_mm": 28.47144479904932,
+    "centroid_col_frac": 0.42309848376993164,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-223.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "right hilar lung mass",
+    "max_axial_diameter_cm": 2.5,
+    "estimated_volume_cm3": 8.5,
+    "heterogeneity_1to5": 4,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 4,
+    "risk_percentile_0to100": 45,
+    "confidence_0to1": 0.9,
+    "rationale": "The tumor is moderately sized and located in the right hilum with irregular margins and internal calcifications, suggesting a moderate risk profile typical of localized NSCLC."
+  }
+}

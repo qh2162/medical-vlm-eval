@@ -1,0 +1,24 @@
+{
+  "PatientID": "LUNG1-127",
+  "slice_gt": {
+    "slice_index": 65,
+    "slice_tumor_pixels": 2142,
+    "axial_diameter_mm": 99.21605864952161,
+    "centroid_col_frac": 0.4991173552754435,
+    "image_side": "center",
+    "png": "examples/slices/LUNG1-127.png"
+  },
+  "vlm": {
+    "tumor_visible": true,
+    "image_side": "left_half",
+    "location_description": "left mediastinal and hilar mass",
+    "max_axial_diameter_cm": 5.4,
+    "estimated_volume_cm3": 52.0,
+    "heterogeneity_1to5": 2,
+    "necrosis_suspected": false,
+    "spiculation_1to5": 3,
+    "risk_percentile_0to100": 70,
+    "confidence_0to1": 0.9,
+    "rationale": "The axial CT shows a large soft tissue mass in the left mediastinal and hilar region outlined in red. Its central location and significant size suggest an advanced stage relative to typical radiotherapy cohorts."
+  }
+}

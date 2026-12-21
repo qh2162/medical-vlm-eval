@@ -1,0 +1,140 @@
+{
+  "n_reports": 6,
+  "total_numbers": 64,
+  "supported_numbers": 64,
+  "unsupported_rate": 0.0,
+  "reports": [
+    {
+      "PatientID": "LUNG1-281",
+      "source": {
+        "age": 59.0329,
+        "gender": "male",
+        "Overall.Stage": "II",
+        "Histology": "large cell",
+        "shape_volume_cm3": 3.1557083129882812,
+        "shape_max_diameter_mm": 26.3671875,
+        "fo_mean": -77.92656707763672,
+        "fo_std": 170.76687622070312,
+        "fo_entropy": 4.970350327277434,
+        "cox_percentile": 17.535545023696685,
+        "clinical_percentile": 17.061611374407583
+      },
+      "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Demographics & Clinical Profile**\n* **Age / Gender:** 59.0 years, male\n* **Overall Stage:** II\n* **Histology:** Large cell carcinoma\n\n**Tumor Morphometric & Quantitative Imaging Findings**\n* **Volume:** 3.16 cm\u00b3\n* **Maximum Diameter:** 26.37 mm\n* **First-Order Intensity Metrics:** Mean -77.93 HU, Standard Deviation 170.77 HU, Entropy 4.97\n\n**Prognostic Risk Stratification**\n* **Clinical Percentile:** 17.06%\n* **Combined Cox Model Percentile (Clinical + Imaging):** 17.54%\n\n**Summary**\nThis 59-year-old male presents with Stage II large cell NSCLC. Quantitative imaging reveals a small tumor volume (3.16 cm\u00b3) with a maximum diameter of 26.37 mm and an entropy of 4.97. \n\nPrognostic evaluation places the patient in a favorable low-risk category based on risk percentiles. The clinical-only model yields a mortality-risk percentile of 17.06%, while the combined Cox model (incorporating both clinical variables and quantitative imaging features) yields a comparable mortality-risk percentile of 17.54%.",
+      "audit": {
+        "n_numbers": 14,
+        "n_supported": 14,
+        "unsupported": []
+      }
+    },
+    {
+      "PatientID": "LUNG1-062",
+      "source": {
+        "age": 52.7118,
+        "gender": "female",
+        "Overall.Stage": "IIIb",
+        "Histology": "nos",
+        "shape_volume_cm3": 16.368263291999998,
+        "shape_max_diameter_mm": 123.0,
+        "fo_mean": 73.86949157714844,
+        "fo_std": 74.09833526611328,
+        "fo_entropy": 3.4815097707596827,
+        "cox_percentile": 49.28909952606635,
+        "clinical_percentile": 7.345971563981042
+      },
+      "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Profile:** \nA 52.71-year-old female presents with Stage IIIb NSCLC of \"nos\" histology. \n\n**Tumor Characteristics:** \nVolumetric and radiomic analysis demonstrates a tumor volume of 16.37 cm\u00b3 with a maximum diameter of 123.0 mm. Image intensity features show a mean first-order value of 73.87, a standard deviation of 74.10, and an entropy of 3.48.\n\n**Prognostic Assessment:** \nRisk stratification using a combined clinical and imaging Cox model yields a mortality-risk percentile of 49.29% (cox_percentile). In contrast, the risk percentile derived exclusively from clinical variables is significantly lower at 7.35% (clinical_percentile). \n\n**Summary:** \nThe patient is a 52.71-year-old female with Stage IIIb NSCLC. While baseline clinical variables place her in the lower decile of clinical risk (7.35th percentile), the integration of quantitative imaging features elevates her overall mortality-risk percentile to the mid-range (49.29th percentile), driven by a large maximum tumor diameter of 123.0 mm despite a relatively modest tumor volume of 16.37 cm\u00b3.",
+      "audit": {
+        "n_numbers": 13,
+        "n_supported": 13,
+        "unsupported": []
+      }
+    },
+    {
+      "PatientID": "LUNG1-363",
+      "source": {
+        "age": 68.3178,
+        "gender": "male",
+        "Overall.Stage": "IIIb",
+        "Histology": "squamous cell carcinoma",
+        "shape_volume_cm3": 28.40423583984375,
+        "shape_max_diameter_mm": 101.5625,
+        "fo_mean": -52.2552375793457,
+        "fo_std": 136.63551330566406,
+        "fo_entropy": 4.251704585351925,
+        "cox_percentile": 18.246445497630333,
+        "clinical_percentile": 69.43127962085308
+      },
+      "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Profile:** \nThe patient is a 68-year-old male diagnosed with stage IIIb squamous cell carcinoma. \n\n**Tumor Characteristics:** \nQuantitative imaging and volumetric analysis indicate a tumor volume of 28.40 cm\u00b3, with a maximum tumor diameter of 101.56 mm. First-order imaging statistics show a mean intensity of -52.26 (standard deviation 136.64) and an image entropy of 4.25.\n\n**Prognostic Risk Assessment:** \nRisk stratification is evaluated using percentile models, where higher percentiles indicate a greater mortality risk. Based on clinical variables alone, the patient's clinical risk percentile is 69.43%. However, when integrating both clinical and quantitative imaging features into the trained Cox model, the combined mortality-risk percentile drops substantially to 18.25%. \n\n**Summary:** \nDespite an advanced clinical stage (IIIb) and a high clinical-only risk percentile (69.43%), the inclusion of quantitative imaging features significantly lowers the overall mortality-risk estimate (Cox percentile of 18.25%). This suggests a more favorable risk profile than suggested by clinical variables alone, supporting a personalized approach to ongoing management and monitoring.",
+      "audit": {
+        "n_numbers": 10,
+        "n_supported": 10,
+        "unsupported": []
+      }
+    },
+    {
+      "PatientID": "LUNG1-048",
+      "source": {
+        "age": 64.8378,
+        "gender": "female",
+        "Overall.Stage": "IIIb",
+        "Histology": "large cell",
+        "shape_volume_cm3": 50.894737243652344,
+        "shape_max_diameter_mm": 60.546875,
+        "fo_mean": 38.53932189941406,
+        "fo_std": 252.6781463623047,
+        "fo_entropy": 4.255055336444457,
+        "cox_percentile": 53.317535545023695,
+        "clinical_percentile": 11.61137440758294
+      },
+      "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Profile:** \nThe patient is a 64.8-year-old female diagnosed with stage IIIb large cell NSCLC. \n\n**Tumor Characteristics & Quantitative Imaging:** \nThe primary tumor volume measures 50.89 cm\u00b3 with a maximum tumor diameter of 60.55 mm. Quantitative image intensity analysis of the lesion shows a mean attenuation of 38.54, a standard deviation of 252.68, and an image entropy of 4.26.\n\n**Prognostic Risk Assessment:** \nBased on established models, the patient\u2019s mortality-risk percentile derived solely from clinical variables is 11.61%. When incorporating combined clinical and quantitative imaging features, the integrated Cox model mortality-risk percentile is 53.32%.",
+      "audit": {
+        "n_numbers": 8,
+        "n_supported": 8,
+        "unsupported": []
+      }
+    },
+    {
+      "PatientID": "LUNG1-342",
+      "source": {
+        "age": 74.1437,
+        "gender": "male",
+        "Overall.Stage": "IIIa",
+        "Histology": "large cell",
+        "shape_volume_cm3": 79.8654556274414,
+        "shape_max_diameter_mm": 114.0,
+        "fo_mean": -61.63761520385742,
+        "fo_std": 151.66024780273438,
+        "fo_entropy": 4.415202216235304,
+        "cox_percentile": 44.78672985781991,
+        "clinical_percentile": 83.88625592417061
+      },
+      "report": "**Prognostic Report: Non-Small Cell Lung Cancer (NSCLC)**\n\n**Patient Profile:** \nThe patient is a 74.1-year-old male diagnosed with Stage IIIa large cell non-small cell lung cancer. \n\n**Tumor Characteristics:** \nQuantitative imaging analysis reveals a tumor volume of 79.87 cm\u00b3 with a maximum diameter of 114.0 mm. Intensity metrics of the lesion demonstrate a mean CT attenuation of -61.64 HU, a standard deviation of 151.66 HU, and a textural entropy of 4.42. \n\n**Prognostic Assessment:** \nRisk stratification using integrated clinical and imaging data yields a combined Cox mortality-risk percentile of 44.79%. This places the patient near the median risk relative to the reference cohort when accounting for both volumetric/radiomic features and staging. Conversely, the risk percentile derived exclusively from clinical variables is considerably higher at 83.88%, indicating a moderately high clinical risk profile that is partially mitigated by the combined model assessment. \n\nOverall, the data characterizes a large Stage IIIa tumor in an elderly male patient, with divergent risk percentiles highlighting the distinct contributions of clinical parameters versus integrated radiomic-clinical modeling in establishing individual prognosis.",
+      "audit": {
+        "n_numbers": 8,
+        "n_supported": 8,
+        "unsupported": []
+      }
+    },
+    {
+      "PatientID": "LUNG1-360",
+      "source": {
+        "age": 75.4329,
+        "gender": "male",
+        "Overall.Stage": "IIIb",
+        "Histology": "squamous cell carcinoma",
+        "shape_volume_cm3": 110.54134368896484,
+        "shape_max_diameter_mm": 96.6796875,
+        "fo_mean": -203.39666748046875,
+        "fo_std": 269.0824890136719,
+        "fo_entropy": 4.614121788894648,
+        "cox_percentile": 79.38388625592417,
+        "clinical_percentile": 89.57345971563981
+      },
+      "report": "**Patient Profile:** 75-year-old male with Stage IIIb squamous cell carcinoma of the lung.\n\n**Tumor Characteristics:** The primary tumor volume is 110.54 cm\u00b3, with a maximum diameter of 96.68 mm. First-order imaging statistics show a mean intensity of -203.40 HU, a standard deviation of 269.08 HU, and an entropy of 4.61.\n\n**Prognostic Assessment:** \n* **Clinical Prognostication:** The clinical variable-based model places the patient at the 89.57th percentile of mortality risk.\n* **Integrated Prognostication:** The combined clinical and imaging Cox model places the patient at the 79.38th percentile of mortality risk. \n\n**Summary:** This 75-year-old male presents with advanced (Stage IIIb) squamous cell carcinoma and a large tumor burden. Risk stratification indicates a high mortality risk, with the clinical-only model yielding an 89.57th percentile rank and the integrated Cox model placing the patient slightly lower at the 79.38th percentile.",
+      "audit": {
+        "n_numbers": 11,
+        "n_supported": 11,
+        "unsupported": []
+      }
+    }
+  ]
+}
