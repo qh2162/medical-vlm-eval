@@ -4,10 +4,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import numpy as np
+
 from vlm_eval.analyze import harrell_c
 from vlm_eval.faithfulness import audit_numbers
 from vlm_eval.render import axial_feret_mm, multislice_indices
-import numpy as np
 
 
 def test_harrell_c_perfect_and_reversed():

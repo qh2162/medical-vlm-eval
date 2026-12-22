@@ -34,6 +34,7 @@ ANSWER_FIELDS = ["tumor_visible", "image_side", "location_description",
 
 
 def load_rows() -> pd.DataFrame:
+    """Paired single/multi-slice rows for patients with both answers cached."""
     single = pd.read_csv(REPO / "results" / "eval_rows.csv")
     rows = []
     for _, r in single.iterrows():
@@ -63,15 +64,17 @@ def load_rows() -> pd.DataFrame:
     return df
 
 
-def _spearman(x, y):
+def _spearman(x, y) -> float:
+    """Spearman rank correlation over finite pairs; NaN if fewer than 3."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     ok = np.isfinite(x) & np.isfinite(y)
-    if ok.sum() < 3:
+    if ok.sum() < 3 or np.ptp(x[ok]) == 0 or np.ptp(y[ok]) == 0:
         return float("nan")
     return float(stats.spearmanr(x[ok], y[ok]).statistic)
 
 
 def condition_metrics(df: pd.DataFrame, cond: str) -> dict:
+    """All per-condition metrics for ``cond`` in {"single", "multi"}."""
     n = len(df)
     d_err = df[f"{cond}_max_axial_diameter_cm"] - df["gt_diameter_cm"]
     log_err = (np.log10(df[f"{cond}_estimated_volume_cm3"].clip(lower=0.1))
@@ -94,7 +97,8 @@ def condition_metrics(df: pd.DataFrame, cond: str) -> dict:
             "spearman_log": _spearman(np.log10(df[f"{cond}_estimated_volume_cm3"].clip(lower=0.1)),
                                       np.log10(df["shape_volume_cm3"])),
             "spearman_ci95": boot_ci(
-                lambda i: _spearman(np.log10(df[f"{cond}_estimated_volume_cm3"].clip(lower=0.1).to_numpy()[i]),
+                lambda i: _spearman(
+                    np.log10(df[f"{cond}_estimated_volume_cm3"].clip(lower=0.1).to_numpy()[i]),
                                     np.log10(df["shape_volume_cm3"].to_numpy()[i])), n),
             "median_ratio_vlm_over_gt": float(
                 (df[f"{cond}_estimated_volume_cm3"] / df["shape_volume_cm3"]).median()),
@@ -111,8 +115,10 @@ def condition_metrics(df: pd.DataFrame, cond: str) -> dict:
             df[f"{cond}_image_side"].map(
                 {"left_half": "right_half", "right_half": "left_half",
                  "center": "center"}) == df["image_side"]).mean()),
-        "heterogeneity_vs_fo_std_spearman": _spearman(df[f"{cond}_heterogeneity_1to5"], df["fo_std"]),
-        "heterogeneity_vs_entropy_spearman": _spearman(df[f"{cond}_heterogeneity_1to5"], df["fo_entropy"]),
+        "heterogeneity_vs_fo_std_spearman": _spearman(
+            df[f"{cond}_heterogeneity_1to5"], df["fo_std"]),
+        "heterogeneity_vs_entropy_spearman": _spearman(
+            df[f"{cond}_heterogeneity_1to5"], df["fo_entropy"]),
         "spiculation_vs_sphericity_spearman": _spearman(df[f"{cond}_spiculation_1to5"],
                                                         df["shape_sphericity_proxy"]),
         "risk": {
@@ -157,6 +163,7 @@ def _paired(df: pd.DataFrame, single_err: pd.Series, multi_err: pd.Series) -> di
 
 
 def _mcnemar(single_ok: pd.Series, multi_ok: pd.Series) -> dict:
+    """Exact McNemar test on paired correct/incorrect outcomes."""
     b = int((single_ok & ~multi_ok).sum())   # single right, multi wrong
     c = int((~single_ok & multi_ok).sum())   # single wrong, multi right
     p = float(stats.binomtest(min(b, c), b + c, 0.5).pvalue) if b + c else 1.0
@@ -173,7 +180,8 @@ def main() -> None:
         df[f"{cond}_diameter_error_cm"] = df[f"{cond}_max_axial_diameter_cm"] - df["gt_diameter_cm"]
         df[f"{cond}_volume_ratio"] = df[f"{cond}_estimated_volume_cm3"] / df["shape_volume_cm3"]
         df[f"{cond}_log10_volume_error"] = np.log10(df[f"{cond}_volume_ratio"].clip(lower=1e-6))
-        df[f"{cond}_risk_error_points"] = df[f"{cond}_risk_percentile_0to100"] - df["cox_percentile"]
+        df[f"{cond}_risk_error_points"] = (
+            df[f"{cond}_risk_percentile_0to100"] - df["cox_percentile"])
         df[f"{cond}_image_side_correct"] = df[f"{cond}_image_side"] == df["image_side"]
     df.to_csv(REPO / "results" / "multislice_rows.csv", index=False)
 
@@ -192,19 +200,23 @@ def main() -> None:
         "single": condition_metrics(df, "single"),
         "multi": condition_metrics(df, "multi"),
         "by_volume_quintile": {
-            str(k): {kk: float(vv) for kk, vv in v.items()}
-            for k, v in df.groupby("volume_quintile").apply(
-                lambda g: pd.Series({
-                    "n": len(g),
-                    "gt_volume_median_cm3": g["shape_volume_cm3"].median(),
-                    "single_volume_median_cm3": g["single_estimated_volume_cm3"].median(),
-                    "multi_volume_median_cm3": g["multi_estimated_volume_cm3"].median(),
-                    "single_median_ratio": g["single_volume_ratio"].median(),
-                    "multi_median_ratio": g["multi_volume_ratio"].median(),
-                    "single_diameter_mae_cm": g["single_diameter_error_cm"].abs().mean(),
-                    "multi_diameter_mae_cm": g["multi_diameter_error_cm"].abs().mean(),
-                    "stack_slices_with_tumor_median": g["stack_slices_with_tumor"].median(),
-                }), include_groups=False).round(3).to_dict(orient="index").items()},
+            str(q): {
+                "n": float(len(g)),
+                "gt_volume_median_cm3": round(float(g["shape_volume_cm3"].median()), 3),
+                "single_volume_median_cm3": round(
+                    float(g["single_estimated_volume_cm3"].median()), 3),
+                "multi_volume_median_cm3": round(
+                    float(g["multi_estimated_volume_cm3"].median()), 3),
+                "single_median_ratio": round(float(g["single_volume_ratio"].median()), 3),
+                "multi_median_ratio": round(float(g["multi_volume_ratio"].median()), 3),
+                "single_diameter_mae_cm": round(
+                    float(g["single_diameter_error_cm"].abs().mean()), 3),
+                "multi_diameter_mae_cm": round(
+                    float(g["multi_diameter_error_cm"].abs().mean()), 3),
+                "stack_slices_with_tumor_median": round(
+                    float(g["stack_slices_with_tumor"].median()), 3),
+            }
+            for q, g in df.groupby("volume_quintile")},
         "paired": {
             "diameter_abs_error_cm": _paired(
                 df, df["single_diameter_error_cm"].abs(), df["multi_diameter_error_cm"].abs()),
@@ -225,13 +237,15 @@ def main() -> None:
                 "ci95": boot_ci(lambda i: _spearman(
                     np.log10(df["multi_estimated_volume_cm3"].clip(lower=0.1).to_numpy()[i]),
                     np.log10(df["shape_volume_cm3"].to_numpy()[i]))
-                    - _spearman(np.log10(df["single_estimated_volume_cm3"].clip(lower=0.1).to_numpy()[i]),
+                    - _spearman(
+                        np.log10(df["single_estimated_volume_cm3"].clip(lower=0.1).to_numpy()[i]),
                                 np.log10(df["shape_volume_cm3"].to_numpy()[i])), n),
             },
             "delta_spearman_risk": {
                 "delta": _spearman(df["multi_risk_percentile_0to100"], df["cox_percentile"])
                          - _spearman(df["single_risk_percentile_0to100"], df["cox_percentile"]),
-                "ci95": boot_ci(lambda i: _spearman(df["multi_risk_percentile_0to100"].to_numpy()[i],
+                "ci95": boot_ci(lambda i: _spearman(
+                    df["multi_risk_percentile_0to100"].to_numpy()[i],
                                                    df["cox_percentile"].to_numpy()[i])
                                 - _spearman(df["single_risk_percentile_0to100"].to_numpy()[i],
                                             df["cox_percentile"].to_numpy()[i]), n),

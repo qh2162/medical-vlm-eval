@@ -25,10 +25,17 @@ FIELDS = ["age", "gender", "Overall.Stage", "Histology", "shape_volume_cm3",
 
 
 def audit_numbers(report: str, source: dict) -> dict:
+    """Check every number in ``report`` against the ``source`` values.
+
+    A number counts as supported when it matches a source value within
+    rounding tolerance (max of 0.6 absolute or 3% relative), with the
+    tumor diameter also allowed in cm. Returns counts plus the list of
+    unsupported numbers.
+    """
     cleaned = re.sub(r"cm[³3]|mm[³3]", "cm", report)
     nums = [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", cleaned)]
     src_vals = [float(v) for v in source.values()
-                if isinstance(v, (int, float)) and pd.notna(v)]
+                if isinstance(v, int | float) and pd.notna(v)]
     # also allow diameter in cm and volume rounded variants
     src_vals += [source.get("shape_max_diameter_mm", 0) / 10.0]
     supported, unsupported = [], []

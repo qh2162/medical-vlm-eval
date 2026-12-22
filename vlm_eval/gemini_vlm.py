@@ -23,7 +23,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class QuotaError(RuntimeError):
-    pass
+    """Raised when the API returns HTTP 429 after all retries."""
 
 
 def _authorize(request: urllib.request.Request) -> None:
@@ -46,7 +46,7 @@ def generate(prompt: str, image_png: Path | None = None,
     labels = image_labels or [None] * len(images)
     if len(labels) != len(images):
         raise ValueError("image_labels must match image_pngs in length")
-    for label, png in zip(labels, images):
+    for label, png in zip(labels, images, strict=True):
         if label:
             parts.append({"text": label})
         b64 = base64.b64encode(Path(png).read_bytes()).decode()

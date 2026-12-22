@@ -27,7 +27,12 @@ from pathlib import Path
 import pandas as pd
 
 from .gemini_vlm import QuotaError, generate
-from .render import MULTISLICE_OFFSETS_MM, load_volume_and_mask, render_multislice, save_montage
+from .render import (
+    MULTISLICE_OFFSETS_MM,
+    load_volume_and_mask,
+    render_multislice,
+    save_montage,
+)
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -60,7 +65,8 @@ _LABELS = [
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data-root", default=str(REPO.parent / "nsclc-radiomics"))
+    ap.add_argument("--data-root", default="data/nsclc-radiomics",
+                    help="NSCLC-Radiomics root (see data/README.md for layout)")
     ap.add_argument("--limit", type=int, default=0,
                     help="only first N patients of the single-slice sample (pilot)")
     ap.add_argument("--patients", default="",

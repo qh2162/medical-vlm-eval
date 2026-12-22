@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medical-vlm-eval"
+version = "0.1.0"
+description = "Evaluation of a vision-language model against measured ground truth on NSCLC CT slices"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Qiao Huang" }]
+keywords = ["vision-language model", "medical imaging", "NSCLC", "CT", "evaluation", "radiomics"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>=1.26,<2",
+    "pandas>=2.2,<3",
+    "scipy>=1.13,<2",
+    "scikit-image>=0.23,<1",
+    "pydicom>=2.4,<3",
+    "Pillow>=10.3,<12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/qh2162/medical-vlm-eval"
+Repository = "https://github.com/qh2162/medical-vlm-eval"
+Issues = "https://github.com/qh2162/medical-vlm-eval/issues"
+
+[tool.setuptools]
+packages = ["vlm_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# The VLM prompts in these modules are verbatim experimental inputs;
+# rewrapping them would change the text sent to the model.
+"vlm_eval/run_eval.py" = ["E501"]
+"vlm_eval/run_multislice.py" = ["E501"]

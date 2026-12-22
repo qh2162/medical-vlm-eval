@@ -12,6 +12,13 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def harrell_c(times, events, scores) -> float:
+    """Harrell's concordance index for right-censored survival data.
+
+    Higher ``scores`` should mean higher risk (shorter survival). A pair
+    (i, j) is comparable when patient i had the event and patient j was
+    still at risk at i's event time; tied scores count one half. Returns
+    NaN when no comparable pair exists.
+    """
     times, events, scores = map(np.asarray, (times, events, scores))
     num = den = 0.0
     for i in range(len(times)):
@@ -24,7 +31,13 @@ def harrell_c(times, events, scores) -> float:
     return float(num / den) if den else float("nan")
 
 
-def boot_ci(fn, n, reps=1000, seed=0):
+def boot_ci(fn, n: int, reps: int = 1000, seed: int = 0) -> list[float]:
+    """Percentile bootstrap 95% CI for ``fn(resample_indices)``.
+
+    Deterministic for a fixed ``seed`` (default 0, used for every CI in
+    the committed summaries). Resamples whose statistic is not finite are
+    dropped; fewer than 50 valid resamples yields ``[nan, nan]``.
+    """
     rng = np.random.default_rng(seed)
     vals = []
     for _ in range(reps):
@@ -72,7 +85,8 @@ def main() -> None:
     df["log_gt_vol"] = np.log10(df["shape_volume_cm3"])
     dv = df["log_vlm_vol"] - df["log_gt_vol"]
     out["volume"] = {**corr("log_vlm_vol", "log_gt_vol"),
-                     "median_ratio_vlm_over_gt": float((df["vlm_estimated_volume_cm3"] / df["shape_volume_cm3"]).median()),
+                     "median_ratio_vlm_over_gt": float(
+                         (df["vlm_estimated_volume_cm3"] / df["shape_volume_cm3"]).median()),
                      "mean_log10_error": float(dv.mean()),
                      "frac_within_2x": float((dv.abs() <= np.log10(2)).mean())}
     # Image side accuracy
@@ -102,18 +116,17 @@ def main() -> None:
     df["abs_diameter_error"] = d.abs()
     out["confidence_vs_abs_error"] = corr("vlm_confidence_0to1", "abs_diameter_error")
     # By volume quintile
-    out["by_volume_quintile"] = (
-        df.groupby("volume_quintile")
-        .apply(lambda g: pd.Series({
-            "n": len(g),
-            "gt_volume_median_cm3": g["shape_volume_cm3"].median(),
-            "vlm_volume_median_cm3": g["vlm_estimated_volume_cm3"].median(),
-            "diameter_mae_cm": (g["vlm_max_axial_diameter_cm"] - g["gt_diameter_cm"]).abs().mean(),
-            "risk_mae_percentile": (g["vlm_risk_percentile_0to100"] - g["cox_percentile"]).abs().mean(),
-        }), include_groups=False)
-        .round(3).to_dict(orient="index")
-    )
-    out["by_volume_quintile"] = {str(k): v for k, v in out["by_volume_quintile"].items()}
+    out["by_volume_quintile"] = {}
+    for q, g in df.groupby("volume_quintile"):
+        out["by_volume_quintile"][str(q)] = {
+            "n": float(len(g)),
+            "gt_volume_median_cm3": round(float(g["shape_volume_cm3"].median()), 3),
+            "vlm_volume_median_cm3": round(float(g["vlm_estimated_volume_cm3"].median()), 3),
+            "diameter_mae_cm": round(
+                float((g["vlm_max_axial_diameter_cm"] - g["gt_diameter_cm"]).abs().mean()), 3),
+            "risk_mae_percentile": round(
+                float((g["vlm_risk_percentile_0to100"] - g["cox_percentile"]).abs().mean()), 3),
+        }
     path = REPO / "results" / "summary.json"
     path.write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))

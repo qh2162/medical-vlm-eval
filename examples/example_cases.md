@@ -2,7 +2,9 @@
 
 ## LUNG1-281
 
-![slice](slices/LUNG1-281.png)
+![Axial chest CT slice for patient LUNG1-281 showing a small tumor outlined by a red contour, with a yellow 5 cm scale bar](slices/LUNG1-281.png)
+
+*Figure — Largest-tumor axial slice for LUNG1-281 (red GTV contour, yellow 5 cm scale bar), as sent to the model in the single-slice condition.*
 
 - Ground truth: volume 3.2 cm3, axial diameter 2.3 cm, Cox risk percentile 18, survival 1235 days (event=1)
 - VLM: diameter 2.1 cm, volume 4.5 cm3, risk percentile 45.0, confidence 0.9
@@ -10,7 +12,9 @@
 
 ## LUNG1-362
 
-![slice](slices/LUNG1-362.png)
+![Axial chest CT slice for patient LUNG1-362 showing a mid-size central tumor outlined by a red contour, with a yellow 5 cm scale bar](slices/LUNG1-362.png)
+
+*Figure — Largest-tumor axial slice for LUNG1-362 (red GTV contour, yellow 5 cm scale bar), as sent to the model in the single-slice condition.*
 
 - Ground truth: volume 56.7 cm3, axial diameter 7.5 cm, Cox risk percentile 64, survival 1130 days (event=1)
 - VLM: diameter 4.2 cm, volume 35.0 cm3, risk percentile 70.0, confidence 0.9
@@ -18,7 +22,9 @@
 
 ## LUNG1-377
 
-![slice](slices/LUNG1-377.png)
+![Axial chest CT slice for patient LUNG1-377 showing a large anterior mediastinal tumor outlined by a red contour, with a yellow 5 cm scale bar](slices/LUNG1-377.png)
+
+*Figure — Largest-tumor axial slice for LUNG1-377 (red GTV contour, yellow 5 cm scale bar), as sent to the model in the single-slice condition.*
 
 - Ground truth: volume 462.5 cm3, axial diameter 9.1 cm, Cox risk percentile 98, survival 417 days (event=1)
 - VLM: diameter 7.5 cm, volume 150.0 cm3, risk percentile 75.0, confidence 0.95

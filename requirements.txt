@@ -1,6 +1,8 @@
-numpy
-pandas
-scipy
-scikit-image
-pydicom
-Pillow
+# Pinned runtime environment (Python 3.11 / 3.12).
+# For compatible ranges instead of exact pins, see pyproject.toml.
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-image==0.23.2
+pydicom==2.4.4
+Pillow==10.3.0

@@ -8,7 +8,9 @@ image. Red contour = gross tumor where present; yellow bar = 5 cm.
 
 ## LUNG1-281 (small tumor, contour on 1 of 5 slices)
 
-![stack](multislice/LUNG1-281_stack.png)
+![Five-panel strip of axial CT slices for patient LUNG1-281, inferior to superior, with the red tumor contour visible on the center panel only](multislice/LUNG1-281_stack.png)
+
+*Figure — Five-slice stack for LUNG1-281, inferior (left) to superior (right); center panel is the largest-tumor slice. Shown at half size; the model received each slice at 512x512.*
 
 - Ground truth: volume 3.2 cm3, axial diameter 2.3 cm, image side
   left_half, Cox risk percentile 18
@@ -26,7 +28,9 @@ and the side answer flipped to the anatomical side.
 
 ## LUNG1-362 (mid-size tumor, contour on 4 of 5 slices)
 
-![stack](multislice/LUNG1-362_stack.png)
+![Five-panel strip of axial CT slices for patient LUNG1-362, inferior to superior, with the red tumor contour visible on four of the five panels](multislice/LUNG1-362_stack.png)
+
+*Figure — Five-slice stack for LUNG1-362, inferior (left) to superior (right); center panel is the largest-tumor slice. Shown at half size; the model received each slice at 512x512.*
 
 - Ground truth: volume 56.7 cm3, axial diameter 7.5 cm, image side
   right_half, Cox risk percentile 64
@@ -40,7 +44,9 @@ and the side answer flipped to the anatomical side.
 
 ## LUNG1-377 (largest tumor, contour on 5 of 5 slices)
 
-![stack](multislice/LUNG1-377_stack.png)
+![Five-panel strip of axial CT slices for patient LUNG1-377, inferior to superior, with the red tumor contour visible on all five panels](multislice/LUNG1-377_stack.png)
+
+*Figure — Five-slice stack for LUNG1-377, inferior (left) to superior (right); center panel is the largest-tumor slice. Shown at half size; the model received each slice at 512x512.*
 
 - Ground truth: volume 462.5 cm3, axial diameter 9.1 cm, image side
   center, Cox risk percentile 98

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "Medical VLM Evaluation: Where Vision-Language Intuition Fails"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Qiao
+    alias: qh2162
+version: 0.1.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/qh2162/medical-vlm-eval"
+abstract: >-
+  Evaluation of a general-purpose vision-language model (Gemini 3.5
+  Flash-Lite) against measured ground truth on 40 NSCLC-Radiomics CT
+  cases: single-slice and five-slice structured questions scored against
+  segmented tumor volume/diameter, a trained Cox model's risk percentile,
+  and observed survival, plus a faithfulness audit of report generation
+  from structured features.
+keywords:
+  - vision-language model
+  - medical imaging
+  - NSCLC
+  - CT
+  - evaluation
+  - radiomics

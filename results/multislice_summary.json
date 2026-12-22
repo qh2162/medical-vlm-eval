@@ -30,8 +30,8 @@
         0.9194822563534204
       ],
       "median_ratio_vlm_over_gt": 0.5430244967208155,
-      "mean_log10_error": -0.26991580952747585,
-      "mae_log10": 0.3215121415973013,
+      "mean_log10_error": -0.2699158095274758,
+      "mae_log10": 0.32151214159730124,
       "frac_within_2x": 0.575,
       "frac_underestimated": 0.85
     },
@@ -108,7 +108,7 @@
         0.7224543382558094
       ],
       "mae_percentile_points": 21.074289099526066,
-      "bias_percentile_points": 8.33329383886256,
+      "bias_percentile_points": 8.333293838862561,
       "range": [
         35.0,
         78.0
@@ -196,18 +196,18 @@
       "wilcoxon_p": 0.0003648772357605773
     },
     "volume_abs_log10_error": {
-      "mean_abs_error_single": 0.3215121415973013,
+      "mean_abs_error_single": 0.32151214159730124,
       "mean_abs_error_multi": 0.2908022519517795,
       "mean_diff_multi_minus_single": -0.030709889645521803,
       "mean_diff_ci95": [
         -0.10938326888171489,
-        0.027357641912579136
+        0.02735764191257914
       ],
       "median_diff_multi_minus_single": 0.0,
       "frac_patients_multi_better": 0.475,
       "frac_patients_multi_worse": 0.35,
-      "wilcoxon_statistic": 262.0,
-      "wilcoxon_p": 0.7409757802492207
+      "wilcoxon_statistic": 262.5,
+      "wilcoxon_p": 0.7477350273959957
     },
     "risk_abs_error_points": {
       "mean_abs_error_single": 19.475710900473935,

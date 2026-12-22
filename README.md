@@ -1,6 +1,61 @@
 # Medical VLM Evaluation: Where Vision-Language Intuition Fails
 
+[![CI](https://github.com/qh2162/medical-vlm-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/qh2162/medical-vlm-eval/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+
 Author: Qiao Huang (qh2162)
+
+## Contents
+
+- [Installation](#installation)
+- [Quickstart](#quickstart)
+- [Methods](#methods)
+- [Results (n = 40)](#results-n--40)
+- [Limitations](#limitations)
+- [Data availability, ethics, and intended use](#data-availability-ethics-and-intended-use)
+- [Reproduce](#reproduce)
+- [Repository layout](#repository-layout)
+- [Related projects](#related-projects)
+- [Citation](#citation)
+- [License](#license)
+
+## Installation
+
+Requires Python 3.11 or 3.12 (3.10 also works; CI tests 3.11 and 3.12).
+
+```bash
+git clone https://github.com/qh2162/medical-vlm-eval.git
+cd medical-vlm-eval
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt        # pinned runtime environment
+pip install -r requirements-dev.txt    # optional: pytest + ruff
+```
+
+`pip install -e .` also works if you prefer installing the `vlm_eval`
+package (compatible version ranges are in `pyproject.toml`).
+
+## Quickstart
+
+Reproduce every headline number from the committed cached model
+responses — no API key, no DICOM data, about a minute:
+
+```bash
+python scripts/reproduce.py
+```
+
+This re-runs the single-slice, paired multi-slice, and faithfulness
+analyses and verifies the regenerated summaries against the committed
+ones in `results/`. To run the tests instead:
+
+```bash
+pytest -q                  # unit + smoke tests, no network
+python tests/test_smoke.py
+```
+
+Querying the model on new patients additionally needs the public
+TCIA data and a Gemini API key; see [Reproduce](#reproduce) and
+[`data/README.md`](data/README.md).
 
 Companion to [oncology-agent](https://github.com/qh2162/oncology-agent).
 That project showed a trained Cox model beats LLM intuition
@@ -61,6 +116,15 @@ flowchart LR
   report from the structured feature table only; every number in the
   report is checked against source values.
 
+![Axial chest CT slice (soft-tissue window) for patient LUNG1-362 with the gross tumor outlined by a red contour and a yellow 5 cm scale bar at bottom left](examples/slices/LUNG1-362.png)
+
+*Figure 1 — Example model input (single-slice condition, patient
+LUNG1-362): largest-tumor axial slice, red GTV contour, yellow 5 cm
+scale bar. Ground truth volume 56.7 cm³, axial diameter 7.5 cm; the VLM
+estimated 35.0 cm³ and 4.2 cm. More cases:
+[`examples/example_cases.md`](examples/example_cases.md) and
+[`examples/multislice_cases.md`](examples/multislice_cases.md).*
+
 ## Results (n = 40)
 
 ### Size: good ranking, systematic underestimation
@@ -115,7 +179,7 @@ McNemar (correct/incorrect).
 | Volume ranking, Spearman ρ (log) | 0.85 (0.69–0.92) | 0.92 (0.82–0.96) | Δρ +0.07 (−0.01 to +0.18) |
 | Volume median VLM/GT ratio | 0.54 | 0.52 | — |
 | Volume within 2× of GT | 58% | 48% | McNemar p = 0.29 |
-| Volume MAE, log10 | 0.32 | 0.29 | −0.031 (−0.109 to +0.027), p = 0.74 |
+| Volume MAE, log10 | 0.32 | 0.29 | −0.031 (−0.109 to +0.027), p = 0.75 |
 | Diameter ρ / MAE | 0.61 / 2.6 cm | 0.63 / 3.0 cm | MAE +0.36 cm (+0.21 to +0.54), p = 0.0004 |
 | Image side accuracy | 40% | 10% | McNemar p = 0.0018 |
 | Risk ρ vs Cox / MAE | 0.64 / 19.5 pts | 0.45 / 21.1 pts | Δρ −0.19 (−0.48 to +0.05); MAE +1.6 pts (−1.1 to +4.7), p = 0.39 |
@@ -189,17 +253,54 @@ measure and model; the LLM orchestrates and explains.
   conclusion does not hinge on this.
 - Not clinical advice; research evaluation on public data only.
 
+## Data availability, ethics, and intended use
+
+- **Source data.** All imaging and clinical data come from the public
+  TCIA NSCLC-Radiomics collection (Lung1; DOI
+  [10.7937/K9/TCIA.2015.PF0M9REI](https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI),
+  CC BY-NC 3.0). No patient DICOM is shipped in this repository; the
+  rendered example slices are derived from that public, de-identified
+  collection and labeled only by public TCIA PatientID. See
+  [`data/README.md`](data/README.md) for the expected local layout.
+- **What is shipped.** Cached model responses, per-patient result rows,
+  and summary statistics for the 40 sampled patients
+  (`results/`), plus rendered example slices (`examples/`). These make
+  the analysis fully reproducible without re-querying the model.
+- **External API.** Re-running the evaluation sends rendered CT slices
+  to the Gemini API. That is appropriate for this public dataset; do
+  not point the harness at private or identifiable patient data without
+  the approvals and data-processing agreements such use requires.
+- **Intended use.** Research evaluation of model behavior only. The
+  VLM outputs studied here are explicitly shown to be miscalibrated
+  measurements; nothing in this repository is a diagnostic or
+  prognostic tool, and no output should inform patient care.
+
 ## Reproduce
+
+From cached responses (no API key, no DICOM) — this is also what CI runs:
 
 ```bash
 pip install -r requirements.txt
+python scripts/reproduce.py
+```
+
+Randomness is seeded throughout: the patient sample uses seed 42
+(stratified by tumor-volume quintile) and every bootstrap CI uses
+seed 0, so regenerated summaries match the committed ones up to
+floating-point noise. `requirements.txt` pins the exact environment.
+
+To re-query the model from scratch (needs the TCIA download described
+in [`data/README.md`](data/README.md), Cox risk scores from
+[oncology-agent](https://github.com/qh2162/oncology-agent), and a
+Gemini API key):
+
+```bash
 export GEMINI_API_KEY=<your-api-key>
 python -m vlm_eval.run_eval --data-root /path/to/nsclc-radiomics --risk-csv /path/to/cohort_risk_scores.csv
 python -m vlm_eval.analyze
 python -m vlm_eval.run_multislice --data-root /path/to/nsclc-radiomics
 python -m vlm_eval.analyze_multislice
 python -m vlm_eval.faithfulness
-python tests/test_smoke.py
 ```
 
 Cached responses in `results/cache/` and `results/cache_multislice/`
@@ -208,4 +309,49 @@ Full per-patient rows: `results/eval_rows.csv` (single-slice) and
 `results/multislice_rows.csv` (paired single vs multi); summaries:
 `results/summary.json` and `results/multislice_summary.json`;
 faithfulness: `results/faithfulness.json`; illustrative cases:
-`examples/example_cases.md` and `examples/multislice_cases.md`.
+[`examples/example_cases.md`](examples/example_cases.md) and
+[`examples/multislice_cases.md`](examples/multislice_cases.md).
+
+## Repository layout
+
+```
+vlm_eval/     evaluation code (render, query, score, analyze)
+scripts/      reproduce.py — one-command reproduction from cached results
+tests/        unit + smoke tests (no network, no DICOM)
+results/      cached responses, per-patient rows, summary statistics
+examples/     rendered slices/stacks and illustrative cases
+data/         data provenance and expected local layout (no DICOM shipped)
+```
+
+## Related projects
+
+- [oncology-agent](https://github.com/qh2162/oncology-agent) — trained
+  Cox prognostic models plus an LLM agent that orchestrates them; this
+  repo supplies the evidence for keeping measurement in trained models.
+- [procova-simulation](https://github.com/qh2162/procova-simulation) —
+  trial-design simulation for prognostic covariate adjustment, using
+  the same NSCLC-Radiomics cohort.
+- [medical-vlm-finetune](https://github.com/qh2162/medical-vlm-finetune)
+  — companion repository on fine-tuning medical vision-language models.
+
+## Citation
+
+```bibtex
+@software{huang2026medicalvlmeval,
+  author  = {Huang, Qiao},
+  title   = {Medical {VLM} Evaluation: Where Vision-Language Intuition Fails},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/qh2162/medical-vlm-eval},
+  license = {MIT}
+}
+```
+
+Please also cite the source dataset: TCIA NSCLC-Radiomics,
+DOI [10.7937/K9/TCIA.2015.PF0M9REI](https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI).
+
+## License
+
+Code and documentation are released under the [MIT License](LICENSE).
+The underlying TCIA data remain under their original CC BY-NC 3.0 terms.
+Contributions are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md).

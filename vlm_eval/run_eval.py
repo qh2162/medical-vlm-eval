@@ -38,16 +38,23 @@ Answer with JSON only, exactly these fields:
 Do not use any information beyond this image. Give numbers, not ranges."""
 
 
-def select_sample(features_csv: Path, risk_csv: Path, n_per_quintile: int = 8) -> pd.DataFrame:
+def select_sample(features_csv: Path, risk_csv: Path, n_per_quintile: int = 8,
+                  seed: int = 42) -> pd.DataFrame:
+    """Stratified sample: ``n_per_quintile`` patients per tumor-volume quintile.
+
+    Deterministic for a fixed ``seed`` (42 for the committed sample).
+    Adds Cox risk percentiles (rank within the full cohort) and the
+    volume-quintile label used for stratification.
+    """
     df = pd.read_csv(features_csv)
     risk = pd.read_csv(risk_csv)
     df = df.merge(risk, on="PatientID", how="left")
     df["cox_percentile"] = df["risk_clinical_plus_imaging"].rank(pct=True) * 100
     df["clinical_percentile"] = df["risk_clinical"].rank(pct=True) * 100
     df["volume_quintile"] = pd.qcut(df["shape_volume_cm3"], 5, labels=False)
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(seed)
     picks = []
-    for q, grp in df.groupby("volume_quintile"):
+    for _q, grp in df.groupby("volume_quintile"):
         idx = rng.choice(grp.index.to_numpy(), size=n_per_quintile, replace=False)
         picks.append(df.loc[idx])
     sample = pd.concat(picks).sort_values("shape_volume_cm3").reset_index(drop=True)
@@ -56,8 +63,10 @@ def select_sample(features_csv: Path, risk_csv: Path, n_per_quintile: int = 8) -
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data-root", default=str(REPO.parent / "nsclc-radiomics"))
-    ap.add_argument("--risk-csv", default=str(REPO.parent / "medrax-gemini" / "cohort_risk_scores.csv"))
+    ap.add_argument("--data-root", default="data/nsclc-radiomics",
+                    help="NSCLC-Radiomics root (see data/README.md for layout)")
+    ap.add_argument("--risk-csv", default="data/cohort_risk_scores.csv",
+                    help="per-patient Cox risk scores from oncology-agent")
     ap.add_argument("--n-per-quintile", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0, help="only first N sampled patients (pilot)")
     ap.add_argument("--sleep", type=float, default=6.0, help="seconds between API calls")
@@ -83,6 +92,8 @@ def main() -> None:
         else:
             vol, mask, ps, dz = load_volume_and_mask(dicom_dir, series_csv, pid)
             gt_slice = render_slice(vol, mask, ps, png)
+            # Ship no local paths: store the repo-relative PNG location.
+            gt_slice["png"] = str(png.relative_to(REPO))
             try:
                 text = generate(PROMPT, image_png=png)
             except QuotaError as e:

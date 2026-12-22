@@ -21,7 +21,8 @@ def _series_rows(series_list_csv: Path, patient_id: str) -> list[dict]:
         return [r for r in csv.DictReader(f) if r.get("PatientID") == patient_id]
 
 
-def load_volume_and_mask(dicom_dir: Path, series_list_csv: Path, patient_id: str):
+def load_volume_and_mask(dicom_dir: Path, series_list_csv: Path,
+                         patient_id: str) -> tuple[np.ndarray, np.ndarray, list[float], float]:
     """Return (volume HU array [row,col,z], mask bool, pixel_spacing, dz)."""
     import pydicom
     from skimage.draw import polygon as draw_polygon
@@ -86,14 +87,16 @@ def axial_feret_mm(mask2d: np.ndarray, ps: list[float]) -> float:
     return float(d.max())
 
 
-def render_slice(vol, mask, ps, out_png: Path, size: int = 512) -> dict:
+def render_slice(vol: np.ndarray, mask: np.ndarray, ps: list[float],
+                 out_png: Path, size: int = 512) -> dict:
     """Render largest-tumor-area slice; return slice ground truth."""
     areas = mask.sum(axis=(0, 1))
     z = int(np.argmax(areas))
     return render_slice_at(vol, mask, ps, z, out_png, size=size)
 
 
-def render_slice_at(vol, mask, ps, z: int, out_png: Path, size: int = 512) -> dict:
+def render_slice_at(vol: np.ndarray, mask: np.ndarray, ps: list[float], z: int,
+                    out_png: Path, size: int = 512) -> dict:
     """Render axial slice ``z`` (contour + 5 cm bar); return slice ground truth."""
     from PIL import Image, ImageDraw
     from scipy import ndimage
@@ -144,7 +147,7 @@ def render_slice_at(vol, mask, ps, z: int, out_png: Path, size: int = 512) -> di
 MULTISLICE_OFFSETS_MM = (-30.0, -15.0, 0.0, 15.0, 30.0)
 
 
-def multislice_indices(mask, dz: float,
+def multislice_indices(mask: np.ndarray, dz: float,
                        offsets_mm=MULTISLICE_OFFSETS_MM) -> tuple[int, list[int]]:
     """Return (center z, [z per offset]) clamped to the volume.
 
@@ -158,13 +161,14 @@ def multislice_indices(mask, dz: float,
     return center, zs
 
 
-def render_multislice(vol, mask, ps, dz: float, out_dir: Path,
+def render_multislice(vol: np.ndarray, mask: np.ndarray, ps: list[float], dz: float,
+                      out_dir: Path,
                       patient_id: str, size: int = 512,
                       offsets_mm=MULTISLICE_OFFSETS_MM) -> list[dict]:
     """Render the multi-slice stack; one dict per slice, inferior first."""
     center, zs = multislice_indices(mask, dz, offsets_mm)
     out = []
-    for i, (off, z) in enumerate(zip(offsets_mm, zs)):
+    for i, (off, z) in enumerate(zip(offsets_mm, zs, strict=True)):
         png = out_dir / f"{patient_id}_ms{i + 1}.png"
         rec = render_slice_at(vol, mask, ps, z, png, size=size)
         rec.update({
